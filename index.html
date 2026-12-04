@@ -759,6 +759,11 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
   .card--extra { display: flex; }
   .more { display: none; }
 }
+
+.bk-card{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:#fff}
+.bk-card b{display:block;font-size:1.05rem}
+.bk-card small{color:var(--mut);display:block;margin-top:4px;line-height:1.5}
+.bk-card .bk-price{color:var(--mag);font-weight:700}
 </style>
 </head>
 
@@ -792,6 +797,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
       <div class="nav__auth">
         <a class="btn btn--outline" href="#connexion" data-auth="login"><span data-i18n="auth_login">Se connecter</span></a>
         <a class="btn btn--solid" href="#inscription" data-auth="signup"><span data-i18n="auth_signup">S'inscrire</span></a>
+        <a class="btn btn--outline" href="#mes-reservations" data-mybookings><span data-i18n="my_bookings">Mes réservations</span></a>
       </div>
     </nav>
 
@@ -964,6 +970,22 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     </div>
   </div>
 
+  <!-- ========== PAGE MES RÉSERVATIONS ========== -->
+  <div class="modal" id="bookings-modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="bookings-title">
+      <button type="button" class="modal__back" data-close>← <span data-i18n="back">Retour</span></button>
+      <button type="button" class="modal__close" data-close aria-label="Fermer">×</button>
+      <h2 class="modal__title" id="bookings-title" data-i18n="my_bookings">Mes réservations</h2>
+      <p class="confirm__lead" id="bookings-user" style="max-width: 560px; margin: 0 auto 18px; text-align: center;"></p>
+      <h3 style="max-width: 560px; margin: 0 auto 10px;" data-i18n="bk_current">Réservation en cours</h3>
+      <div id="bk-current" style="max-width: 560px; margin: 0 auto 24px;"></div>
+      <h3 style="max-width: 560px; margin: 0 auto 10px;" data-i18n="bk_past">Réservations passées</h3>
+      <div id="bk-past" style="max-width: 560px; margin: 0 auto 24px;"></div>
+      <p style="text-align: center;"><button class="btn btn--ghost" id="bk-logout" type="button"><span data-i18n="bk_logout">Se déconnecter</span></button></p>
+    </div>
+  </div>
+
 </main>
 
 <!-- ========== FOOTER ========== -->
@@ -997,7 +1019,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
       book_title: 'Réserve ton rendez-vous', book_lead: 'Choisis ton service, ton modèle et ta date.',
       f_name: 'Nom complet', f_phone: 'Téléphone', f_service: 'Service', f_model: 'Modèle choisi', f_price: 'Prix', f_date: 'Date', f_time: 'Heure', f_submit: 'Confirmer ma réservation',
       c_title: 'Réservation confirmée', c_lead: 'Voici le récapitulatif de ta réservation.', c_lead_wa: 'Voici le récapitulatif. Envoie-le au salon par WhatsApp pour valider ta réservation.',
-      c_whatsapp: 'Envoyer par WhatsApp', back: 'Retour', c_new: 'Nouvelle réservation', auth_login: 'Se connecter', auth_signup: "S'inscrire", auth_email: 'Email', auth_password: 'Mot de passe', auth_name: 'Nom complet', auth_soon: 'La création de compte et la connexion seront activées avec Supabase.', footer_rights: 'Tous droits réservés.',
+      c_whatsapp: 'Envoyer par WhatsApp', back: 'Retour', c_new: 'Nouvelle réservation', auth_login: 'Se connecter', auth_signup: "S'inscrire", auth_email: 'Email', auth_password: 'Mot de passe', auth_name: 'Nom complet', auth_soon: 'Compte enregistré dans ce navigateur. La connexion avec Supabase arrive bientôt.', my_bookings: 'Mes réservations', bk_current: 'Réservation en cours', bk_past: 'Réservations passées', bk_empty_current: 'Aucune réservation en cours.', bk_empty_past: 'Aucune réservation passée.', bk_logout: 'Se déconnecter', footer_rights: 'Tous droits réservés.',
       reserve: 'Réserver', price_to_add: 'Prix à ajouter', choose_model: 'Choisir un modèle', choose_time: 'Choisir une heure',
       err_name: 'Entre ton nom complet.', err_phone: 'Entre un numéro de téléphone valide.', err_model: 'Choisis un modèle.',
       err_date: 'Choisis une date.', err_date_past: 'Choisis une date à partir d’aujourd’hui.', err_time: 'Choisis une heure.',
@@ -1012,7 +1034,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
       book_title: 'Reserva tu cita', book_lead: 'Elige tu servicio, tu modelo y tu fecha.',
       f_name: 'Nombre completo', f_phone: 'Teléfono', f_service: 'Servicio', f_model: 'Modelo elegido', f_price: 'Precio', f_date: 'Fecha', f_time: 'Hora', f_submit: 'Confirmar mi reserva',
       c_title: 'Reserva confirmada', c_lead: 'Aquí tienes el resumen de tu reserva.', c_lead_wa: 'Aquí tienes el resumen. Envíalo al salón por WhatsApp para confirmar tu reserva.',
-      c_whatsapp: 'Enviar por WhatsApp', back: 'Volver', c_new: 'Nueva reserva', auth_login: 'Iniciar sesión', auth_signup: 'Registrarse', auth_email: 'Correo electrónico', auth_password: 'Contraseña', auth_name: 'Nombre completo', auth_soon: 'La creación de cuentas y el inicio de sesión se activarán con Supabase.', footer_rights: 'Todos los derechos reservados.',
+      c_whatsapp: 'Enviar por WhatsApp', back: 'Volver', c_new: 'Nueva reserva', auth_login: 'Iniciar sesión', auth_signup: 'Registrarse', auth_email: 'Correo electrónico', auth_password: 'Contraseña', auth_name: 'Nombre completo', auth_soon: 'Cuenta guardada en este navegador. La conexión con Supabase llegará pronto.', my_bookings: 'Mis reservas', bk_current: 'Reserva en curso', bk_past: 'Reservas pasadas', bk_empty_current: 'No tienes ninguna reserva en curso.', bk_empty_past: 'No tienes reservas pasadas.', bk_logout: 'Cerrar sesión', footer_rights: 'Todos los derechos reservados.',
       reserve: 'Reservar', price_to_add: 'Precio por añadir', choose_model: 'Elegir un modelo', choose_time: 'Elegir una hora',
       err_name: 'Escribe tu nombre completo.', err_phone: 'Escribe un número de teléfono válido.', err_model: 'Elige un modelo.',
       err_date: 'Elige una fecha.', err_date_past: 'Elige una fecha a partir de hoy.', err_time: 'Elige una hora.',
@@ -1027,7 +1049,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
       book_title: 'Rezève randevou ou', book_lead: 'Chwazi sèvis ou, modèl ou ak dat ou.',
       f_name: 'Non konplè', f_phone: 'Telefòn', f_service: 'Sèvis', f_model: 'Modèl chwazi', f_price: 'Pri', f_date: 'Dat', f_time: 'Lè', f_submit: 'Konfime rezervasyon mwen',
       c_title: 'Rezèvasyon konfime', c_lead: 'Men rezime rezervasyon ou.', c_lead_wa: 'Men rezime a. Voye li bay salon an sou WhatsApp pou konfime rezervasyon ou.',
-      c_whatsapp: 'Voye sou WhatsApp', back: 'Retou', c_new: 'Nouvo rezervasyon', auth_login: 'Konekte', auth_signup: 'Enskri', auth_email: 'Imèl', auth_password: 'Modpas', auth_name: 'Non konplè', auth_soon: 'Kreyasyon kont ak koneksyon ap aktive ak Supabase.', footer_rights: 'Tout dwa rezève.',
+      c_whatsapp: 'Voye sou WhatsApp', back: 'Retou', c_new: 'Nouvo rezervasyon', auth_login: 'Konekte', auth_signup: 'Enskri', auth_email: 'Imèl', auth_password: 'Modpas', auth_name: 'Non konplè', auth_soon: 'Kont lan anrejistre nan navigatè sa a. Koneksyon ak Supabase ap vini byento.', my_bookings: 'Rezèvasyon mwen', bk_current: 'Rezèvasyon an kou', bk_past: 'Rezèvasyon pase', bk_empty_current: 'Pa gen okenn rezervasyon an kou.', bk_empty_past: 'Pa gen okenn rezervasyon pase.', bk_logout: 'Dekonekte', footer_rights: 'Tout dwa rezève.',
       reserve: 'Rezève', price_to_add: 'Pri pou ajoute', choose_model: 'Chwazi yon modèl', choose_time: 'Chwazi yon lè',
       err_name: 'Antre non konplè ou.', err_phone: 'Antre yon nimewo telefòn ki valab.', err_model: 'Chwazi yon modèl.',
       err_date: 'Chwazi yon dat.', err_date_past: 'Chwazi yon dat apati jodi a.', err_time: 'Chwazi yon lè.',
@@ -1163,6 +1185,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const pad = n => String(n).padStart(2, '0');
   const formatPrice = price => price == null ? t('price_to_add') : '$' + price;
+  const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const toISODate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const findItem = (service, id) => (CATALOG[service]?.items || []).find(it => it.id === id);
 
@@ -1350,6 +1373,11 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
       [t('s_phone'), phone]
     ];
     modalSummary.innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    try {
+      const all = JSON.parse(localStorage.getItem('dalina-bookings') || '[]');
+      all.push({ service: currentModel.service, model: currentModel.item.name, price: currentModel.item.price, date, time, name, phone, created: Date.now() });
+      localStorage.setItem('dalina-bookings', JSON.stringify(all));
+    } catch (e) {}
     modalForm.hidden = true;
     modalConfirm.hidden = false;
     modalConfirm.focus();
@@ -1388,8 +1416,54 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
   document.getElementById('auth-tab-signup').addEventListener('click', () => openAuth('signup'));
   authModal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeAuth));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !authModal.hidden) closeAuth(); });
-  authLoginForm.addEventListener('submit', e => { e.preventDefault(); authNote.hidden = false; });
-  authSignupForm.addEventListener('submit', e => { e.preventDefault(); authNote.hidden = false; });
+  function getUser() { try { return JSON.parse(localStorage.getItem('dalina-user') || 'null'); } catch (e) { return null; } }
+  function doLogin(email, name) {
+    try { localStorage.setItem('dalina-user', JSON.stringify({ email, name: name || email })); } catch (e) {}
+    authNote.hidden = false;
+    closeAuth();
+    openBookings();
+  }
+  authLoginForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const email = document.getElementById('auth-login-email').value.trim();
+    const pw = document.getElementById('auth-login-password').value;
+    if (!email || !pw) { document.getElementById('auth-login-error').textContent = t('err_phone'); return; }
+    doLogin(email, '');
+  });
+  authSignupForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('auth-signup-name').value.trim();
+    const email = document.getElementById('auth-signup-email').value.trim();
+    const pw = document.getElementById('auth-signup-password').value;
+    if (!name || !email || !pw) { document.getElementById('auth-signup-error').textContent = t('err_phone'); return; }
+    doLogin(email, name);
+  });
+
+  // Page Mes réservations : en cours + passées
+  const bookingsModal = document.getElementById('bookings-modal');
+  function getBookings() { try { return JSON.parse(localStorage.getItem('dalina-bookings') || '[]'); } catch (e) { return []; } }
+  function renderBookings() {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const all = getBookings();
+    const cur = all.filter(b => new Date(b.date + 'T00:00:00') >= today);
+    const past = all.filter(b => new Date(b.date + 'T00:00:00') < today);
+    const card = b => `<div class="bk-card"><b>${esc(b.model)}</b><small>${b.service === 'nails' ? 'Nails' : 'Tresses'} · ${b.date} · ${b.time}<br>${esc(b.name)} · ${esc(b.phone)}</small><span class="bk-price">${formatPrice(b.price)}</span></div>`;
+    document.getElementById('bk-current').innerHTML = cur.length ? cur.map(card).join('') : `<p class="empty">${t('bk_empty_current')}</p>`;
+    document.getElementById('bk-past').innerHTML = past.length ? past.map(card).join('') : `<p class="empty">${t('bk_empty_past')}</p>`;
+    const u = getUser();
+    document.getElementById('bookings-user').textContent = u ? (u.name || u.email) : '';
+  }
+  function openBookings() {
+    if (!getUser()) { openAuth('login'); return; }
+    renderBookings();
+    bookingsModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeBookings() { bookingsModal.hidden = true; document.body.style.overflow = ''; }
+  document.querySelectorAll('[data-mybookings]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); setMenu(false); openBookings(); }));
+  bookingsModal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeBookings));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bookingsModal.hidden) closeBookings(); });
+  document.getElementById('bk-logout').addEventListener('click', () => { try { localStorage.removeItem('dalina-user'); } catch (e) {} closeBookings(); });
 
   // Langue sauvegardée (français par défaut)
   try { const saved = localStorage.getItem('dalina-lang'); if (saved && I18N[saved]) currentLang = saved; } catch (e) {}

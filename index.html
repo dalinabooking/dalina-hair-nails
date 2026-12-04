@@ -692,7 +692,6 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
         <li><a class="nav__link" href="#braids" data-i18n="nav_braids">Tresses</a></li>
         <li><a class="nav__link" href="#contact" data-i18n="nav_contact">Contact</a></li>
       </ul>
-      <a class="btn btn--solid nav__cta" href="#reservation" data-i18n="nav_book">Réserver</a>
     </nav>
 
     <div class="lang-switcher">
@@ -721,9 +720,9 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
         <h1 class="hero__title" id="hero-title">Dalina <span>Hair &amp; Nails</span></h1>
         <p class="hero__tag" data-i18n="hero_tag">Beauté • Style • Confiance</p>
         <span class="hero__rule" aria-hidden="true"></span>
-        <p class="hero__desc" data-i18n="hero_desc">Découvre nos services, explore nos modèles et réserve ton rendez-vous.</p>
-        <a class="btn btn--solid" href="#reservation">
-          <span data-i18n="hero_cta">Réserver maintenant</span>
+        <p class="hero__desc" data-i18n="hero_desc">Découvre nos services et explore nos modèles.</p>
+        <a class="btn btn--solid" href="#nails">
+          <span data-i18n="hero_cta">Découvrir nos modèles</span>
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
       </div>
@@ -768,79 +767,6 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     </div>
   </section>
 
-  <!-- ========== RÉSERVATION ========== -->
-  <section class="booking" id="reservation" aria-labelledby="booking-title">
-    <div class="container">
-      <div class="booking__panel">
-        <div class="booking__head">
-          <svg class="icon booking__icon" aria-hidden="true"><use href="#i-calendar"/></svg>
-          <div>
-            <h2 class="booking__title" id="booking-title" data-i18n="book_title">Réserve ton rendez-vous</h2>
-            <p class="booking__lead" data-i18n="book_lead">Choisis ton service, ton modèle et ta date.</p>
-          </div>
-        </div>
-
-        <form class="form" id="booking-form" novalidate>
-          <div class="field">
-            <label class="label" for="name" data-i18n="f_name">Nom complet</label>
-            <input class="control" id="name" name="name" type="text" autocomplete="name" placeholder="Ex. Marie Dupont" aria-describedby="name-error" required>
-            <p class="error" id="name-error" role="alert"></p>
-          </div>
-
-          <div class="field">
-            <label class="label" for="phone" data-i18n="f_phone">Téléphone</label>
-            <input class="control" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex. +1 809 555 1234" aria-describedby="phone-error" required>
-            <p class="error" id="phone-error" role="alert"></p>
-          </div>
-
-          <div class="field field--full" role="radiogroup" aria-labelledby="service-label">
-            <span class="label" id="service-label" data-i18n="f_service">Service</span>
-            <div class="pills">
-              <label class="pill"><input type="radio" name="service" value="nails" checked><span data-i18n="nav_nails">Nails</span></label>
-              <label class="pill"><input type="radio" name="service" value="braids"><span data-i18n="nav_braids">Braids</span></label>
-            </div>
-          </div>
-
-          <div class="field">
-            <label class="label" for="model" data-i18n="f_model">Modèle choisi</label>
-            <select class="control" id="model" name="model" aria-describedby="model-error" required></select>
-            <p class="error" id="model-error" role="alert"></p>
-          </div>
-
-          <div class="field">
-            <span class="label" id="price-label" data-i18n="f_price">Prix</span>
-            <output class="control control--static" id="price" for="model" aria-labelledby="price-label">—</output>
-          </div>
-
-          <div class="field">
-            <label class="label" for="date" data-i18n="f_date">Date</label>
-            <input class="control" id="date" name="date" type="date" aria-describedby="date-error" required>
-            <p class="error" id="date-error" role="alert"></p>
-          </div>
-
-          <div class="field">
-            <label class="label" for="time" data-i18n="f_time">Heure</label>
-            <select class="control" id="time" name="time" aria-describedby="time-error" required></select>
-            <p class="error" id="time-error" role="alert"></p>
-          </div>
-
-          <button class="btn btn--solid form__submit" type="submit" data-i18n="f_submit">Confirmer ma réservation</button>
-        </form>
-
-        <!-- Récapitulatif (affiché après validation du formulaire) -->
-        <div class="confirm" id="confirmation" tabindex="-1" hidden>
-          <h3 class="confirm__title" id="confirm-title">Merci !</h3>
-          <p class="confirm__lead" id="confirm-lead" data-i18n="c_lead">Voici le récapitulatif de ta réservation.</p>
-          <dl class="summary" id="summary"></dl>
-          <div class="confirm__actions">
-            <a class="btn btn--solid" id="whatsapp-send" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="c_whatsapp">Envoyer par WhatsApp</a>
-            <button class="btn btn--outline" type="button" id="new-booking" data-i18n="c_new">Nouvelle réservation</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <!-- ========== FOOTER ========== -->
@@ -869,7 +795,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
   const I18N = {
     fr: {
       lang_name: 'FR', nav_home: 'Accueil', nav_nails: 'Nails', nav_braids: 'Tresses', nav_contact: 'Contact', nav_book: 'Réserver',
-      hero_tag: 'Beauté • Style • Confiance', hero_desc: 'Découvre nos services, explore nos modèles et réserve ton rendez-vous.', hero_cta: 'Réserver maintenant',
+      hero_tag: 'Beauté • Style • Confiance', hero_desc: 'Découvre nos services et explore nos modèles.', hero_cta: 'Découvrir nos modèles',
       sec_nails_a: 'Nos', sec_braids_a: 'Nos', sec_braids_b: 'Tresses', see_more: 'Voir plus', see_less: 'Voir moins',
       book_title: 'Réserve ton rendez-vous', book_lead: 'Choisis ton service, ton modèle et ta date.',
       f_name: 'Nom complet', f_phone: 'Téléphone', f_service: 'Service', f_model: 'Modèle choisi', f_price: 'Prix', f_date: 'Date', f_time: 'Heure', f_submit: 'Confirmer ma réservation',
@@ -884,7 +810,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     },
     es: {
       lang_name: 'ES', nav_home: 'Inicio', nav_nails: 'Uñas', nav_braids: 'Trenzas', nav_contact: 'Contacto', nav_book: 'Reservar',
-      hero_tag: 'Belleza • Estilo • Confianza', hero_desc: 'Descubre nuestros servicios, explora nuestros modelos y reserva tu cita.', hero_cta: 'Reservar ahora',
+      hero_tag: 'Belleza • Estilo • Confianza', hero_desc: 'Descubre nuestros servicios y explora nuestros modelos.', hero_cta: 'Descubre nuestros modelos',
       sec_nails_a: 'Nuestras', sec_braids_a: 'Nuestras', sec_braids_b: 'Trenzas', see_more: 'Ver más', see_less: 'Ver menos',
       book_title: 'Reserva tu cita', book_lead: 'Elige tu servicio, tu modelo y tu fecha.',
       f_name: 'Nombre completo', f_phone: 'Teléfono', f_service: 'Servicio', f_model: 'Modelo elegido', f_price: 'Precio', f_date: 'Fecha', f_time: 'Hora', f_submit: 'Confirmar mi reserva',
@@ -899,7 +825,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     },
     ht: {
       lang_name: 'HT', nav_home: 'Akèy', nav_nails: 'Zong', nav_braids: 'Trese', nav_contact: 'Kontak', nav_book: 'Rezève',
-      hero_tag: 'Bote • Stil • Konfyans', hero_desc: 'Dekouvri sèvis nou yo, eksplore modèl nou yo epi rezève randevou ou.', hero_cta: 'Rezève kounye a',
+      hero_tag: 'Bote • Stil • Konfyans', hero_desc: 'Dekouvri sèvis nou yo epi eksplore modèl nou yo.', hero_cta: 'Dekouvri modèl nou yo',
       sec_nails_a: 'Zong', sec_braids_a: 'Trese', sec_braids_b: 'nou yo', see_more: 'Wè plis', see_less: 'Wè mwens',
       book_title: 'Rezève randevou ou', book_lead: 'Chwazi sèvis ou, modèl ou ak dat ou.',
       f_name: 'Non konplè', f_phone: 'Telefòn', f_service: 'Sèvis', f_model: 'Modèl chwazi', f_price: 'Pri', f_date: 'Dat', f_time: 'Lè', f_submit: 'Konfime rezervasyon mwen',
@@ -921,14 +847,9 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (I18N[currentLang][k]) el.textContent = I18N[currentLang][k]; });
     document.getElementById('lang-current').textContent = I18N[currentLang].lang_name;
     document.querySelectorAll('#lang-menu button').forEach(b => b.setAttribute('aria-current', String(b.dataset.lang === currentLang)));
-    els.name.placeholder = t('ph_name'); els.phone.placeholder = t('ph_phone');
     try { localStorage.setItem('dalina-lang', currentLang); } catch (e) {}
-    // Re-rendre les cartes et les listes pour traduire les boutons et les placeholders
-    const svc = currentService();
-    const sel = els.model.value;
+    // Re-rendre les cartes pour traduire les boutons
     Object.keys(CATALOG).forEach(renderCards);
-    populateModels(svc, sel);
-    buildTimeSlots();
   }
   // Menu langue : bouton triangle inversé ▼
   const langBtn = document.getElementById('lang-btn'), langMenu = document.getElementById('lang-menu');
@@ -1064,7 +985,6 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
           <div class="card__body">
             <h3 class="card__name">${it.name}</h3>
             <p class="card__price">${formatPrice(it.price)}</p>
-            <button type="button" class="btn btn--outline" data-service="${service}" data-model="${it.id}" aria-label="${t('reserve')} ${it.name}">${t('reserve')}</button>
           </div>
         </article>`;
     }).join('');
@@ -1094,197 +1014,9 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     ['nails', 'braids'].forEach(id => spy.observe(document.getElementById(id)));
   }
 
-  /* ===================================================================
-     RÉSERVATION
-     =================================================================== */
-  const form = $('#booking-form');
-  const confirmBox = $('#confirmation');
-  const live = $('#live');
-  const els = {
-    name: $('#name'),
-    phone: $('#phone'),
-    model: $('#model'),
-    price: $('#price'),
-    date: $('#date'),
-    time: $('#time')
-  };
-
-  const currentService = () => form.elements.service.value;
-
-  function populateModels(service, selectedId = '') {
-    els.model.innerHTML =
-      '<option value="">' + t('choose_model') + '</option>' +
-      CATALOG[service].items
-        .map(it => `<option value="${it.id}">${it.name} — ${formatPrice(it.price)}</option>`)
-        .join('');
-    els.model.value = selectedId;
-    updatePrice();
-  }
-
-  function updatePrice() {
-    const item = findItem(currentService(), els.model.value);
-    els.price.textContent = item ? formatPrice(item.price) : '—';
-  }
-
-  function buildTimeSlots() {
-    const { open, close, stepMinutes } = CONFIG.hours;
-    const now = new Date();
-    const isToday = els.date.value === toISODate(now);
-    const nowMinutes = now.getHours() * 60 + now.getMinutes();
-    const previous = els.time.value;
-
-    let html = '<option value="">' + t('choose_time') + '</option>';
-    for (let m = open * 60; m < close * 60; m += stepMinutes) {
-      const label = `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
-      const past = isToday && m <= nowMinutes;
-      html += `<option value="${label}"${past ? ' disabled' : ''}>${label}</option>`;
-    }
-    els.time.innerHTML = html;
-
-    els.time.value = previous;
-    if (els.time.selectedOptions[0]?.disabled) els.time.value = '';
-  }
-
-  // Validation
-  const rules = {
-    name: () => els.name.value.trim().length >= 2 ? '' : t('err_name'),
-    phone: () => {
-      const value = els.phone.value.trim();
-      const digits = value.replace(/\D/g, '');
-      return /^[+\d\s().-]+$/.test(value) && digits.length >= 8 ? '' : t('err_phone');
-    },
-    model: () => els.model.value ? '' : t('err_model'),
-    date: () => {
-      if (!els.date.value) return t('err_date');
-      return els.date.value < els.date.min ? t('err_date_past') : '';
-    },
-    time: () => els.time.value ? '' : t('err_time')
-  };
-
-  function setError(key, message) {
-    $('#' + key + '-error').textContent = message;
-    els[key].setAttribute('aria-invalid', message ? 'true' : 'false');
-  }
-
-  Object.keys(rules).forEach(key => {
-    const clear = () => setError(key, '');
-    els[key].addEventListener('input', clear);
-    els[key].addEventListener('change', clear);
-  });
-
-  // Service → liste des modèles
-  $$('input[name="service"]', form).forEach(radio =>
-    radio.addEventListener('change', () => populateModels(currentService()))
-  );
-  els.model.addEventListener('change', updatePrice);
-  els.date.addEventListener('change', buildTimeSlots);
-
-  // Boutons « Réserver » des cartes → présélection du service et du modèle
-  document.addEventListener('click', e => {
-    const btn = e.target.closest('[data-model]');
-    if (!btn) return;
-
-    showForm();
-    const { service, model } = btn.dataset;
-    form.elements.service.value = service;
-    populateModels(service, model);
-    setError('model', '');
-
-    const item = findItem(service, model);
-    if (item) live.textContent = t('model_selected').replace('{name}', item.name).replace('{price}', formatPrice(item.price));
-    $('#reservation').scrollIntoView({ block: 'start' });
-  });
-
-  function showForm() {
-    confirmBox.hidden = true;
-    form.hidden = false;
-  }
-
-  // Confirmation
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-
-    let firstInvalid = null;
-    Object.keys(rules).forEach(key => {
-      const message = rules[key]();
-      setError(key, message);
-      if (message && !firstInvalid) firstInvalid = els[key];
-    });
-    if (firstInvalid) { firstInvalid.focus(); return; }
-
-    showConfirmation();
-  });
-
-  function showConfirmation() {
-    const service = currentService();
-    const item = findItem(service, els.model.value);
-    const [y, m, d] = els.date.value.split('-').map(Number);
-    const dateLabel = new Intl.DateTimeFormat('fr-FR', {
-      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-    }).format(new Date(y, m - 1, d));
-
-    const rows = [
-      [t('s_service'), CATALOG[service].label],
-      [t('s_model'), item.name],
-      [t('s_price'), formatPrice(item.price)],
-      [t('s_date'), dateLabel],
-      [t('s_time'), els.time.value],
-      [t('s_name'), els.name.value.trim()],
-      [t('s_phone'), els.phone.value.trim()]
-    ];
-
-    $('#summary').innerHTML = '';
-    rows.forEach(([label, value]) => {
-      const dt = document.createElement('dt');
-      const dd = document.createElement('dd');
-      dt.textContent = label;
-      dd.textContent = value;
-      $('#summary').append(dt, dd);
-    });
-
-    const firstName = els.name.value.trim().split(/\s+/)[0];
-    $('#confirm-title').textContent = t('thanks').replace('{name}', firstName);
-
-    const whatsappBtn = $('#whatsapp-send');
-    if (CONFIG.whatsappNumber) {
-      const text = [
-        t('wa_intro'),
-        `- ${t('s_service')} : ${CATALOG[service].label}`,
-        `- ${t('s_model')} : ${item.name} (${formatPrice(item.price)})`,
-        `- ${t('s_date')} : ${dateLabel}`,
-        `- ${t('s_time')} : ${els.time.value}`,
-        `- ${t('s_name')} : ${els.name.value.trim()}`,
-        `- ${t('s_phone')} : ${els.phone.value.trim()}`
-      ].join('\n');
-      whatsappBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
-      whatsappBtn.hidden = false;
-      $('#confirm-lead').textContent = t('c_lead_wa');
-    } else {
-      whatsappBtn.hidden = true;
-      $('#confirm-lead').textContent = t('c_lead');
-    }
-
-    form.hidden = true;
-    confirmBox.hidden = false;
-    $('#reservation').scrollIntoView({ block: 'start' });
-    confirmBox.focus({ preventScroll: true });
-  }
-
-  $('#new-booking').addEventListener('click', () => {
-    form.reset();
-    populateModels(currentService());
-    buildTimeSlots();
-    Object.keys(rules).forEach(key => setError(key, ''));
-    showForm();
-    $('#reservation').scrollIntoView({ block: 'start' });
-  });
-
   // Langue sauvegardée (français par défaut)
   try { const saved = localStorage.getItem('dalina-lang'); if (saved && I18N[saved]) currentLang = saved; } catch (e) {}
   // Initialisation du formulaire
-  els.date.min = toISODate(new Date());
-  populateModels(currentService());
-  buildTimeSlots();
   applyLang(currentLang);
 })();
 </script>

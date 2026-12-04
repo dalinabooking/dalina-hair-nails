@@ -426,6 +426,13 @@ img { max-width: 100%; }
 }
 .card__price + .btn { margin-top: 8px; }
 
+/* Animation d'apparition des modèles au défilement */
+.card { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+.card.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .card { opacity: 1; transform: none; transition: none; }
+}
+
 /* Cartes supplémentaires : cachées tant que « Voir plus » n'est pas ouvert */
 .card--extra { display: none; }
 .grid.is-expanded .card--extra { display: flex; }
@@ -885,6 +892,17 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     try { localStorage.setItem('dalina-lang', currentLang); } catch (e) {}
     // Re-rendre les cartes pour traduire les boutons
     Object.keys(CATALOG).forEach(renderCards);
+
+  // Animation d'apparition des modèles quand ils entrent dans l'écran
+  const reveal = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        reveal.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.card').forEach(card => reveal.observe(card));
   }
   // Menu langue : bouton triangle inversé ▼
   const langBtn = document.getElementById('lang-btn'), langMenu = document.getElementById('lang-menu');
@@ -1027,7 +1045,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
         ? `<div class="photo"><img src="${it.photo}" alt="${it.name}" loading="lazy"></div>`
         : '<div class="photo" aria-hidden="true"></div>';
       return `
-        <article class="card${extra}">
+        <article class="card${extra}" style="transition-delay:${(i % 4) * 60}ms">
           ${photo}
           <div class="card__body">
             <h3 class="card__name">${it.name}</h3>

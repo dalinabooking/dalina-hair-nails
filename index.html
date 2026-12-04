@@ -1,402 +1,1173 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
-<link rel="icon" href="data:," />
-<title>Dalina Hair &amp; Nails — Vitrine</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dalina Hair &amp; Nails — Nails et tresses</title>
+<meta name="description" content="Dalina Hair &amp; Nails : nails et tresses. Découvre nos services, explore nos modèles et réserve ton rendez-vous.">
+<meta name="theme-color" content="#FFFFFF">
+
+<!-- Polices (Google Fonts). Aucune image n'est chargée depuis l'extérieur. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
 <style>
-  :root{
-    --bg:#ffffff;
-    --bg-soft:#faf8fa;
-    --surface:#ffffff;
-    --line:#e6e0e6;
-    --line-strong:#d8cfd8;
-    --magenta:#A407A7;
-    --magenta-dark:#7f057f;
-    --magenta-soft-bg:#fdf2fd;
-    --text:#141014;
-    --muted:#5c545c;
-    --radius:12px;
-    --header-h:4.75rem;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 1rem)}
-  body{
-    margin:0;
-    padding-top:var(--header-h);
-    background:var(--bg);
-    color:var(--text);
-    font-family:"Manrope", system-ui, -apple-system, sans-serif;
-    -webkit-font-smoothing:antialiased;
-    line-height:1.5;
-  }
-  img{display:block;max-width:100%}
-  a{color:inherit}
-  .wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
-  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* =====================================================================
+   DALINA HAIR & NAILS — VITRINE
+   Sommaire : 1. Variables  2. Base  3. Header  4. Boutons  5. Hero
+              6. Onglets  7. Galeries  8. Réservation  9. Footer
+              10. Tablette  11. Ordinateur
+   ===================================================================== */
 
-  /* ---------- En-tête fixe ---------- */
-  .topbar{
-    position:fixed;top:0;left:0;right:0;z-index:100;
-    background:#ffffff;
-    border-bottom:1px solid var(--line);
-  }
-  .topbar-inner{
-    display:flex;align-items:center;justify-content:space-between;gap:1rem;
-    min-height:var(--header-h);
-    padding-block:.5rem;
-    flex-wrap:wrap;
-  }
-  .brand{
-    text-decoration:none;
-    display:flex;flex-direction:column;line-height:1;
-  }
-  .brand-name{
-    font-family:"Playfair Display", Georgia, serif;
-    font-size:1.85rem;font-weight:700;letter-spacing:.01em;color:var(--text);
-  }
-  .brand-name em{font-style:normal;color:var(--magenta)}
-  .brand-sub{
-    font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--muted);margin-top:.28rem;
-  }
-  .nav{display:flex;gap:.25rem;flex-wrap:wrap}
-  .nav a{
-    text-decoration:none;font-weight:700;font-size:.95rem;color:var(--text);
-    padding:.55rem .85rem;border-radius:999px;min-height:2.5rem;
-    display:inline-flex;align-items:center;
-  }
-  .nav a:hover{background:var(--bg-soft);color:var(--magenta)}
-  .nav a:focus-visible,.btn:focus-visible,.file-label:focus-within{outline:2px solid var(--magenta);outline-offset:2px}
+/* ---------- 1. VARIABLES (modifie ici les couleurs et proportions) ---------- */
+:root {
+  --white: #FFFFFF;
+  --magenta: #C00083;
+  --magenta-dark: #9E006C;
+  --ink: #171717;
+  --pink-soft: #FCE8F4;
+  --grey-soft: #F5F5F5;
+  --text-soft: #4A4A4A;
+  --line: #EFE2EA;
+  --error: #B3261E;
 
-  /* ---------- Hero ---------- */
-  .hero{padding:2.75rem 0 2.25rem;border-bottom:1px solid var(--line)}
-  .hero h1{
-    font-size:clamp(2rem,6vw,3.25rem);
-    line-height:1.08;font-weight:800;letter-spacing:-.02em;
-    margin:0;max-width:18ch;
+  --radius: 12px;
+  --shadow: 0 1px 6px rgba(23, 23, 23, .07);
+  --header-h: 64px;
+
+  /* Proportions des emplacements photo (reprises de la maquette) */
+  --ratio-nails: 372 / 142;
+  --ratio-braids: 374 / 200;
+
+  --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-title: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-script: 'Great Vibes', 'Brush Script MT', cursive;
+}
+
+/* ---------- 2. BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 8px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+main { padding-top: var(--header-h); }
+
+img { max-width: 100%; }
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 18px;
+}
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(192, 0, 131, .45);
+  outline-offset: 2px;
+}
+
+/* Emplacement photo vide : y insérer <img> pour afficher une photo */
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--grey-soft);
+}
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- 3. HEADER ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: var(--header-h);
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  z-index: 50;
+}
+.site-header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1;
+}
+.logo__script {
+  font-family: var(--font-script);
+  font-size: 2.2rem;
+  line-height: .95;
+}
+.logo__sub {
+  margin-top: -1px;
+  color: var(--magenta);
+  font-size: .56rem;
+  font-weight: 700;
+  letter-spacing: .3em;
+  margin-right: -.3em; /* compense l'espacement de la dernière lettre */
+}
+
+.burger {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.burger span {
+  display: block;
+  width: 26px;
+  height: 2.5px;
+  background: var(--magenta);
+  border-radius: 2px;
+}
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+/* Menu mobile : panneau sous le header */
+.nav {
+  display: none;
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  padding: 6px 18px 20px;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 16px rgba(23, 23, 23, .06);
+}
+.nav.is-open { display: block; }
+.nav__list { list-style: none; margin: 0; padding: 0; }
+.nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.nav__link:hover { color: var(--magenta); }
+.nav__cta { width: 100%; margin-top: 16px; }
+
+/* ---------- 4. BOUTONS ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1.5px solid var(--magenta);
+  border-radius: 999px;
+  font: 600 .9rem/1 var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.btn .icon { width: 1.2em; height: 1.2em; }
+.btn--solid { background: var(--magenta); color: var(--white); }
+.btn--solid:hover { background: var(--magenta-dark); border-color: var(--magenta-dark); }
+.btn--outline { background: var(--white); color: var(--magenta); }
+.btn--outline:hover { background: var(--pink-soft); }
+
+/* ---------- 5. HERO ---------- */
+.hero {
+  position: relative;
+  padding: 28px 0 32px;
+  min-height: 330px;
+}
+.hero__text {
+  position: relative;
+  z-index: 1;
+  max-width: 58%;
+}
+.hero__title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 11.6vw, 3.2rem);
+  line-height: 1.02;
+  letter-spacing: -.01em;
+}
+.hero__title span {
+  display: block;
+  color: var(--magenta);
+  font-weight: 700;
+  font-size: .64em;
+  line-height: 1.15;
+}
+.hero__tag {
+  margin: 10px 0 0;
+  font-size: clamp(.78rem, 3.4vw, .9rem);
+  font-weight: 500;
+  color: var(--ink);
+}
+.hero__rule {
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin: 14px 0;
+  background: var(--magenta);
+  border-radius: 2px;
+}
+.hero__desc {
+  margin: 0 0 18px;
+  max-width: 23ch;
+  font-size: .82rem;
+  color: var(--text-soft);
+}
+.hero__photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 42%;
+  background: var(--pink-soft);
+}
+
+/* ---------- 6. ONGLETS Nails / Braids ---------- */
+.seg {
+  display: flex;
+  width: min(100%, 290px);
+  margin: 22px auto 0;
+  background: var(--white);
+  border: 1.5px solid var(--magenta);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.seg__btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.seg__btn[aria-current="true"] { background: var(--magenta); color: var(--white); }
+
+/* ---------- 7. GALERIES ---------- */
+.section { padding: 28px 0 8px; }
+.section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.section__title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.section__title span { color: var(--magenta); }
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 2px;
+  background: none;
+  border: 0;
+  color: var(--magenta);
+  font: 600 .9rem/1 var(--font-body);
+  cursor: pointer;
+}
+.more:hover { color: var(--magenta-dark); }
+.more[aria-expanded="true"] .icon { transform: rotate(-90deg); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.grid--nails { --ratio: var(--ratio-nails); }
+.grid--braids { --ratio: var(--ratio-braids); }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card .photo { aspect-ratio: var(--ratio); }
+.card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 10px 14px;
+  text-align: center;
+}
+.card__name {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.card__price {
+  margin: 0;
+  color: var(--magenta);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.card .btn {
+  width: min(88%, 170px);
+  margin-top: auto;
+}
+.card__price + .btn { margin-top: 8px; }
+
+/* Cartes supplémentaires : cachées tant que « Voir plus » n'est pas ouvert */
+.card--extra { display: none; }
+.grid.is-expanded .card--extra { display: flex; }
+
+/* ---------- 8. RÉSERVATION ---------- */
+.booking { padding: 36px 0 44px; }
+.booking__panel {
+  max-width: 820px;
+  margin-inline: auto;
+  padding: 20px 16px 24px;
+  background: var(--pink-soft);
+  border: 1px solid #F6D3E8;
+  border-radius: 20px;
+}
+.booking__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.booking__icon {
+  width: 44px;
+  height: 44px;
+  color: var(--magenta);
+  stroke-width: 1.6;
+}
+.booking__title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.booking__lead {
+  margin: 2px 0 0;
+  color: var(--text-soft);
+  font-size: .88rem;
+}
+
+.form { display: grid; gap: 14px; }
+.field { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.label { font-size: .82rem; font-weight: 600; }
+
+.control {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1.5px solid #E8CFDE;
+  border-radius: 10px;
+  font: 400 1rem/1.2 var(--font-body);
+}
+.control::placeholder { color: #8A8A8A; }
+.control:focus {
+  outline: none;
+  border-color: var(--magenta);
+  box-shadow: 0 0 0 3px rgba(192, 0, 131, .18);
+}
+.control[aria-invalid="true"] { border-color: var(--error); }
+
+select.control {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C00083' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+input[type="date"].control {
+  appearance: none;
+  -webkit-appearance: none;
+  text-align: left;
+}
+input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
+
+.control--static {
+  display: flex;
+  align-items: center;
+  color: var(--magenta);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.error { margin: 0; color: var(--error); font-size: .8rem; font-weight: 500; }
+.error:empty { display: none; }
+
+/* Choix du service : Nails / Braids */
+.pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--white);
+  border: 1.5px solid var(--magenta);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.pill { position: relative; display: block; }
+.pill input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pill span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  font-weight: 600;
+}
+.pill input:checked + span { background: var(--magenta); color: var(--white); }
+.pill input:focus-visible + span { outline: 3px solid rgba(192, 0, 131, .45); outline-offset: -3px; }
+
+.form__submit { width: 100%; min-height: 52px; font-size: .95rem; margin-top: 4px; }
+
+/* Récapitulatif après confirmation */
+.confirm {
+  padding: 20px 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.confirm:focus { outline: none; }
+.confirm__title {
+  margin: 0 0 4px;
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.confirm__lead { margin: 0; color: var(--text-soft); font-size: .9rem; }
+.summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 18px 0 20px;
+}
+.summary dt { color: var(--text-soft); font-size: .85rem; font-weight: 600; }
+.summary dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.confirm__actions { display: flex; flex-direction: column; gap: 10px; }
+
+/* ---------- 9. FOOTER ---------- */
+.footer { padding: 28px 0 36px; text-align: center; }
+.footer__social { display: flex; align-items: center; }
+.footer__rule { flex: 1; height: 1px; background: var(--magenta); }
+.footer__links {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 10px;
+  list-style: none;
+}
+.footer__links li { display: flex; align-items: center; }
+.footer__links li + li::before {
+  content: "";
+  height: 22px;
+  border-left: 1.5px solid var(--magenta);
+}
+.footer__links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: var(--magenta);
+}
+.footer__links a:hover { color: var(--magenta-dark); }
+.footer__links .icon { width: 24px; height: 24px; }
+.footer__brand {
+  margin: 14px 0 0;
+  color: var(--magenta);
+  font-family: var(--font-script);
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+.footer__copy { margin: 6px 0 0; color: #6B6B6B; font-size: .78rem; }
+
+/* ---------- 10. TABLETTE (≥ 640px) ---------- */
+@media (min-width: 640px) {
+  .container { padding-inline: 28px; }
+
+  .hero { min-height: 420px; padding: 48px 0 52px; }
+  .hero__text { max-width: 54%; }
+  .hero__title { font-size: 4rem; }
+  .hero__tag { font-size: 1.05rem; }
+  .hero__desc { max-width: 34ch; font-size: .95rem; }
+  .hero__photo { width: 44%; }
+
+  .section__title { font-size: 2rem; }
+  .grid { gap: 18px; }
+
+  .booking__panel { padding: 28px; }
+  .booking__title { font-size: 1.6rem; }
+  .form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+  .field--full, .form__submit { grid-column: 1 / -1; }
+  .confirm { padding: 26px; }
+  .confirm__actions { flex-direction: row; }
+}
+
+/* ---------- 11. ORDINATEUR (≥ 900px) ---------- */
+@media (min-width: 900px) {
+  :root { --header-h: 76px; }
+  .container { padding-inline: 32px; }
+
+  .burger { display: none; }
+  .nav,
+  .nav.is-open {
+    display: flex;
+    position: static;
+    align-items: center;
+    gap: 32px;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
   }
-  .hero h1 .accent{color:var(--magenta)}
-  .hero p.lead{
-    color:var(--muted);
-    font-size:clamp(1rem,2.8vw,1.15rem);
-    line-height:1.6;max-width:56ch;margin:1rem 0 0;
+  .nav__list { display: flex; gap: 28px; }
+  .nav__link { min-height: 44px; border: 0; font-size: .92rem; }
+  .nav__cta { width: auto; margin: 0; }
+
+  .hero { min-height: 0; padding: 56px 0 64px; }
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 56px;
   }
-  .cta-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
-    min-height:3.1rem;padding:.75rem 1.5rem;
-    border-radius:999px;border:1px solid transparent;
-    font:inherit;font-weight:800;font-size:.98rem;
-    text-decoration:none;cursor:pointer;background:#fff;color:var(--text);
-  }
-  .btn-primary{background:var(--magenta);color:#fff;border-color:var(--magenta)}
-  .btn-primary:hover{background:var(--magenta-dark);border-color:var(--magenta-dark)}
-  .btn-outline{background:#fff;color:var(--text);border-color:var(--line-strong)}
-  .btn-outline:hover{border-color:var(--magenta);color:var(--magenta)}
-  .btn-soon{
-    background:var(--bg-soft);color:var(--muted);
-    border:1px solid var(--line);cursor:default;
-  }
-  .soon-tag{
-    background:#fff;color:var(--magenta);border:1px solid var(--line);
-    font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
-    padding:.28rem .55rem;border-radius:999px;
+  .hero__text { max-width: none; }
+  .hero__title { font-size: 5.2rem; }
+  .hero__tag { font-size: 1.2rem; }
+  .hero__desc { max-width: 38ch; font-size: 1.05rem; }
+  .hero__photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    border-radius: 16px;
   }
 
-  /* ---------- Sections ---------- */
-  section{padding:2.75rem 0 0}
-  .sec-head{max-width:640px;margin:0 0 1.4rem}
-  .sec-head h2{
-    font-size:clamp(1.65rem,5vw,2.25rem);
-    font-weight:800;letter-spacing:-.01em;margin:0;line-height:1.15;
-  }
-  .sec-head .who{color:var(--magenta);font-weight:800;font-size:.95rem;margin:.45rem 0 0}
-  .sec-head p{color:var(--muted);line-height:1.6;margin:.55rem 0 0}
-
-  /* ---------- Deux univers ---------- */
-  .duo{display:grid;gap:1rem}
-  @media (min-width:760px){.duo{grid-template-columns:1fr 1fr}}
-  .cat-card{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:1.5rem;
-    display:flex;flex-direction:column;gap:.7rem;
-  }
-  .cat-card h3{
-    font-family:"Playfair Display", Georgia, serif;
-    font-size:1.85rem;font-weight:700;margin:0;line-height:1.05;
-  }
-  .cat-card .who{color:var(--magenta);font-weight:700;font-size:.92rem;margin:0}
-  .cat-card .desc{color:var(--muted);line-height:1.6;margin:0}
-  .cat-card .btn{margin-top:auto;align-self:flex-start}
-
-  /* ---------- Modèles ---------- */
-  .model-grid{display:grid;gap:.9rem}
-  @media (min-width:760px){.model-grid{grid-template-columns:1fr 1fr}}
-  .model{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:1.15rem 1.2rem;
-    display:flex;flex-direction:column;gap:.45rem;
-  }
-  .model .row{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
-  .model h3{margin:0;font-size:1.08rem;font-weight:800;line-height:1.3}
-  .model p{margin:0;color:var(--muted);line-height:1.55;font-size:.95rem}
-  .price-chip{
-    flex:none;
-    font-size:.8rem;font-weight:800;
-    color:var(--magenta);
-    border:1px solid var(--line);
-    background:var(--magenta-soft-bg);
-    padding:.4rem .7rem;border-radius:999px;
-    display:inline-flex;align-items:center;min-height:2.1rem;white-space:nowrap;
-  }
-  .price-note{
-    color:var(--muted);font-size:.95rem;line-height:1.6;
-    max-width:62ch;margin:1.1rem 0 0;
-  }
-  .price-note b{color:var(--text)}
-  [hidden]{display:none !important}
-
-  /* ---------- Modèle perso ---------- */
-  .custom{
-    background:var(--bg-soft);
-    border:1px solid var(--line);
-    border-radius:16px;
-    padding:1.6rem 1.3rem;
-  }
-  @media (min-width:760px){.custom{padding:2.1rem}}
-  .custom h2{font-size:clamp(1.55rem,5vw,2.1rem);margin:0;font-weight:800;line-height:1.15}
-  .custom .intro{color:var(--muted);line-height:1.6;max-width:60ch;margin:.7rem 0 0}
-  .steps{display:grid;gap:.9rem;margin-top:1.4rem}
-  @media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
-  .step{
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:var(--radius);padding:1.1rem 1.15rem;
-  }
-  .step .num{
-    width:2.1rem;height:2.1rem;border-radius:50%;
-    display:grid;place-items:center;
-    background:var(--magenta);
-    font-weight:800;color:#fff;margin-bottom:.6rem;font-size:.95rem;
-  }
-  .step h3{margin:0 0 .3rem;font-size:1rem}
-  .step p{margin:0;color:var(--muted);line-height:1.55;font-size:.93rem}
-  .upload-zone{margin-top:1.5rem}
-  .file-label{
-    display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
-    min-height:3.1rem;padding:.75rem 1.5rem;border-radius:999px;cursor:pointer;
-    background:var(--magenta);color:#fff;font-weight:800;font-size:.98rem;
-    position:relative;
-  }
-  .file-label:hover{background:var(--magenta-dark)}
-  .file-label input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-  .preview{margin:1.1rem 0 0;max-width:340px}
-  .preview img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
-  .preview figcaption{color:var(--muted);font-size:.92rem;line-height:1.55;margin-top:.6rem}
-
-  /* ---------- Réservation ---------- */
-  .booking{padding-bottom:.5rem}
-  .booking h2{font-size:clamp(1.65rem,5vw,2.25rem);margin:0;font-weight:800;line-height:1.15}
-  .booking p{color:var(--muted);line-height:1.6;max-width:56ch;margin:.7rem 0 0}
-  .booking .btn{margin-top:1.3rem}
-
-  footer{
-    margin-top:3rem;padding:1.6rem 0 2.2rem;
-    border-top:1px solid var(--line);
-    color:var(--muted);font-size:.92rem;line-height:1.7;
-  }
-  footer .f-brand{
-    font-family:"Playfair Display", Georgia, serif;
-    color:var(--text);font-size:1.3rem;font-weight:700;
-  }
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto}
-  }
+  .seg { margin-top: 8px; }
+  .section { padding-top: 40px; }
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .card--extra { display: flex; }
+  .more { display: none; }
+}
 </style>
 </head>
+
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner wrap">
-    <a class="brand" href="#" aria-label="Dalina Hair &amp; Nails — retour en haut">
-      <span class="brand-name">Dalina<em>.</em></span>
-      <span class="brand-sub">Hair &amp; Nails</span>
+<!-- Icônes d'interface (sprite) -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9.5 8.5c0 3 2.5 5.5 5.5 5.5l.9-1.3-1.8-.9-.8.7c-.8-.4-1.6-1.2-2-2l.7-.8-.9-1.8z"/></symbol>
+</svg>
+
+<!-- ========== HEADER ========== -->
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="#accueil" aria-label="Dalina Hair &amp; Nails — Accueil">
+      <span class="logo__script">Dalina</span>
+      <span class="logo__sub">HAIR &amp; NAILS</span>
     </a>
-    <nav class="nav" aria-label="Navigation principale">
-      <a href="#tresses">Tresses</a>
-      <a href="#nails">Nails</a>
-      <a href="#modele-perso">Ton modèle</a>
+
+    <nav class="nav" id="site-nav" aria-label="Navigation principale">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#accueil">Accueil</a></li>
+        <li><a class="nav__link" href="#nails">Nails</a></li>
+        <li><a class="nav__link" href="#braids">Tresses</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--solid nav__cta" href="#reservation">Réserver</a>
     </nav>
+
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
-<main class="wrap">
+<main>
 
-  <!-- HERO -->
-  <div class="hero">
-    <h1>Des <span class="accent">tresses</span> &amp; des ongles soignés</h1>
-    <p class="lead">Bienvenue chez Dalina Hair &amp; Nails. Choisis ton modèle de tresses ou de nails, ou envoie le tien pour recevoir son prix.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#tresses">Voir les tresses</a>
-      <a class="btn btn-outline" href="#nails">Voir les nails</a>
-      <a class="btn btn-outline" href="#modele-perso">Envoyer mon modèle</a>
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="accueil" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <h1 class="hero__title" id="hero-title">Dalina <span>Hair &amp; Nails</span></h1>
+        <p class="hero__tag">Beauté • Style • Confiance</p>
+        <span class="hero__rule" aria-hidden="true"></span>
+        <p class="hero__desc">Découvre nos services, explore nos modèles et réserve ton rendez-vous.</p>
+        <a class="btn btn--solid" href="#reservation">
+          Réserver maintenant
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+      <!-- Emplacement vide de la photo principale -->
+      <div class="photo hero__photo" id="hero-photo" aria-hidden="true"></div>
     </div>
+  </section>
+
+  <!-- ========== ONGLETS ========== -->
+  <div class="container">
+    <nav class="seg" aria-label="Catégories">
+      <a class="seg__btn" href="#nails" aria-current="true">Nails</a>
+      <a class="seg__btn" href="#braids" aria-current="false">Braids</a>
+    </nav>
   </div>
 
-  <!-- DEUX UNIVERS -->
-  <section aria-labelledby="t-univers">
-    <div class="sec-head">
-      <h2 id="t-univers">Deux univers, un salon</h2>
-      <p>Les tresses par Daniela, la manucure et la pédicure par sa sœur — en famille, avec le même soin du détail.</p>
-    </div>
-    <div class="duo">
-      <article class="cat-card">
-        <h3>Tresses</h3>
-        <p class="who">Par Daniela</p>
-        <p class="desc">Knotless, box braids, fulani, tresses collées… Des coiffures protectrices nettes et qui durent.</p>
-        <a class="btn btn-primary" href="#tresses">Voir les tresses</a>
-      </article>
-      <article class="cat-card">
-        <h3>Nails</h3>
-        <p class="who">Manucure &amp; pédicure, par sa sœur</p>
-        <p class="desc">Pose gel, french, couleurs… Des mains et des pieds soignés, jusqu'au bout des ongles.</p>
-        <a class="btn btn-primary" href="#nails">Voir les nails</a>
-      </article>
+  <!-- ========== NAILS ========== -->
+  <section class="section" id="nails" aria-labelledby="nails-title">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title" id="nails-title">Nos <span>Nails</span></h2>
+        <button type="button" class="more" aria-expanded="false" aria-controls="grid-nails">
+          <span class="more__label">Voir plus</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+      <div class="grid grid--nails" id="grid-nails"><!-- cartes générées depuis CATALOG --></div>
     </div>
   </section>
 
-  <!-- TRESSES -->
-  <section id="tresses" aria-labelledby="t-tresses">
-    <div class="sec-head">
-      <h2 id="t-tresses">Tresses</h2>
-      <p class="who">Par Daniela</p>
-      <p>Choisis ton modèle. Les prix seront affichés ici dès qu'ils seront ajoutés.</p>
-    </div>
-    <div class="model-grid">
-      <article class="model">
-        <div class="row"><h3>Knotless Braids</h3><span class="price-chip">Prix à ajouter</span></div>
-        <p>Sans nœud à la racine : légères, naturelles et sans tension sur le cuir chevelu.</p>
-      </article>
-      <article class="model">
-        <div class="row"><h3>Box Braids</h3><span class="price-chip">Prix à ajouter</span></div>
-        <p>Le classique intemporel, en toutes longueurs et toutes épaisseurs.</p>
-      </article>
-      <article class="model">
-        <div class="row"><h3>Fulani Braids</h3><span class="price-chip">Prix à ajouter</span></div>
-        <p>Tresses collées sur le dessus, longueurs libres, finition perles si tu veux.</p>
-      </article>
-      <article class="model">
-        <div class="row"><h3>Tresses collées</h3><span class="price-chip">Prix à ajouter</span></div>
-        <p>Cornrows aux lignes nettes et précises, droites ou en motif.</p>
-      </article>
+  <!-- ========== TRESSES ========== -->
+  <section class="section" id="braids" aria-labelledby="braids-title">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title" id="braids-title">Nos <span>Tresses</span></h2>
+        <button type="button" class="more" aria-expanded="false" aria-controls="grid-braids">
+          <span class="more__label">Voir plus</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+      <div class="grid grid--braids" id="grid-braids"><!-- cartes générées depuis CATALOG --></div>
     </div>
   </section>
 
-  <!-- NAILS -->
-  <section id="nails" aria-labelledby="t-nails">
-    <div class="sec-head">
-      <h2 id="t-nails">Nails</h2>
-      <p class="who">Manucure &amp; pédicure, par sa sœur</p>
-      <p>Choisis ton modèle. Les prix seront affichés ici dès qu'ils seront ajoutés.</p>
-    </div>
-    <div class="model-grid">
-      <article class="model">
-        <div class="row"><h3>Pose gel</h3><span class="price-chip">Prix à ajouter</span></div>
-        <p>Finition nette et longue tenue, dans la forme que tu aimes : amande, carrée, ballerine…</p>
-      </article>
-      <article class="model">
-        <div class="row"><h3>French manucure</h3><span class="price-chip">Prix à ajouter</span></div>
-        <p>Base nude et bord blanc net : l'élégance simple qui va avec tout.</p>
-      </article>
-      <article class="model">
-        <div class="row"><h3>Magenta signature</h3><span class="price-chip">Prix à ajouter</span></div>
-        <p>La couleur signature de la maison, vive et nette.</p>
-      </article>
-      <article class="model">
-        <div class="row"><h3>Mani-Pedi complète</h3><span class="price-chip">Prix à ajouter</span></div>
-        <p>Manucure et pédicure dans la même séance, mains et pieds assortis.</p>
-      </article>
-    </div>
-    <p class="price-note">Les prix dépendent de la longueur, de la quantité de cheveux et du temps de pose. <b>Envoie-nous le modèle qui te plaît</b> et on te répond avec son prix exact.</p>
-  </section>
-
-  <!-- MODELE PERSO -->
-  <section id="modele-perso" aria-labelledby="t-perso">
-    <div class="custom">
-      <h2 id="t-perso">Ton modèle, ton prix</h2>
-      <p class="intro">Tu as vu une coiffure ou des ongles qui te plaisent sur une photo ? Envoie-la-nous : on l'étudie et on te donne le prix avant que tu réserves.</p>
-      <div class="steps">
-        <div class="step">
-          <div class="num">1</div>
-          <h3>Envoie ta photo</h3>
-          <p>Une capture ou une photo du modèle de tresses ou de nails que tu veux.</p>
+  <!-- ========== RÉSERVATION ========== -->
+  <section class="booking" id="reservation" aria-labelledby="booking-title">
+    <div class="container">
+      <div class="booking__panel">
+        <div class="booking__head">
+          <svg class="icon booking__icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+          <div>
+            <h2 class="booking__title" id="booking-title">Réserve ton rendez-vous</h2>
+            <p class="booking__lead">Choisis ton service, ton modèle et ta date.</p>
+          </div>
         </div>
-        <div class="step">
-          <div class="num">2</div>
-          <h3>On étudie le modèle</h3>
-          <p>Daniela pour les tresses, sa sœur pour les ongles : on regarde la longueur, la technique et le temps nécessaire.</p>
-        </div>
-        <div class="step">
-          <div class="num">3</div>
-          <h3>Tu reçois le prix</h3>
-          <p>On te répond avec le prix exact — ensuite, tu choisis ton rendez-vous.</p>
+
+        <form class="form" id="booking-form" novalidate>
+          <div class="field">
+            <label class="label" for="name">Nom complet</label>
+            <input class="control" id="name" name="name" type="text" autocomplete="name" placeholder="Ex. Marie Dupont" aria-describedby="name-error" required>
+            <p class="error" id="name-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="phone">Téléphone</label>
+            <input class="control" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex. +1 809 555 1234" aria-describedby="phone-error" required>
+            <p class="error" id="phone-error" role="alert"></p>
+          </div>
+
+          <div class="field field--full" role="radiogroup" aria-labelledby="service-label">
+            <span class="label" id="service-label">Service</span>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="service" value="nails" checked><span>Nails</span></label>
+              <label class="pill"><input type="radio" name="service" value="braids"><span>Braids</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="model">Modèle choisi</label>
+            <select class="control" id="model" name="model" aria-describedby="model-error" required></select>
+            <p class="error" id="model-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <span class="label" id="price-label">Prix</span>
+            <output class="control control--static" id="price" for="model" aria-labelledby="price-label">—</output>
+          </div>
+
+          <div class="field">
+            <label class="label" for="date">Date</label>
+            <input class="control" id="date" name="date" type="date" aria-describedby="date-error" required>
+            <p class="error" id="date-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="time">Heure</label>
+            <select class="control" id="time" name="time" aria-describedby="time-error" required></select>
+            <p class="error" id="time-error" role="alert"></p>
+          </div>
+
+          <button class="btn btn--solid form__submit" type="submit">Confirmer ma réservation</button>
+        </form>
+
+        <!-- Récapitulatif (affiché après validation du formulaire) -->
+        <div class="confirm" id="confirmation" tabindex="-1" hidden>
+          <h3 class="confirm__title" id="confirm-title">Merci !</h3>
+          <p class="confirm__lead" id="confirm-lead">Voici le récapitulatif de ta réservation.</p>
+          <dl class="summary" id="summary"></dl>
+          <div class="confirm__actions">
+            <a class="btn btn--solid" id="whatsapp-send" href="#" target="_blank" rel="noopener noreferrer" hidden>Envoyer par WhatsApp</a>
+            <button class="btn btn--outline" type="button" id="new-booking">Nouvelle réservation</button>
+          </div>
         </div>
       </div>
-      <div class="upload-zone">
-        <label class="file-label" for="photo-input">
-          Choisir la photo de mon modèle
-          <input id="photo-input" type="file" accept="image/*" />
-        </label>
-        <figure class="preview" id="preview-zone" hidden>
-          <img id="preview-img" alt="Aperçu du modèle que tu as choisi" />
-          <figcaption id="preview-caption"></figcaption>
-        </figure>
-      </div>
     </div>
-  </section>
-
-  <!-- RESERVATION -->
-  <section class="booking" aria-labelledby="t-rdv">
-    <h2 id="t-rdv">Prête à réserver ?</h2>
-    <p>La réservation en ligne arrive à la prochaine étape du site. En attendant, choisis ton modèle ci-dessus — ou envoie le tien — pour recevoir ton prix.</p>
-    <span class="btn btn-soon" aria-disabled="true">Book Appointment <span class="soon-tag">Bientôt disponible</span></span>
   </section>
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="f-brand">Dalina Hair &amp; Nails</div>
-    <div>Tresses par Daniela · Manucure &amp; pédicure par sa sœur</div>
+<!-- ========== FOOTER ========== -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer__social">
+      <span class="footer__rule" aria-hidden="true"></span>
+      <ul class="footer__links">
+        <li><a href="#" data-social="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+        <li><a href="#" data-social="tiktok" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+        <li><a href="#" data-social="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+        <li><a href="#" data-social="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a></li>
+      </ul>
+      <span class="footer__rule" aria-hidden="true"></span>
+    </div>
+    <p class="footer__brand">Dalina Hair &amp; Nails</p>
+    <p class="footer__copy">© <span id="year">2026</span> Dalina Hair &amp; Nails. Tous droits réservés.</p>
   </div>
 </footer>
 
+<p class="sr-only" id="live" aria-live="polite"></p>
+
 <script>
-  (function () {
-    var input = document.getElementById('photo-input');
-    var zone = document.getElementById('preview-zone');
-    var img = document.getElementById('preview-img');
-    var caption = document.getElementById('preview-caption');
-    if (!input) return;
-    input.addEventListener('change', function () {
-      var file = input.files && input.files[0];
-      if (!file) { zone.hidden = true; return; }
-      var url = URL.createObjectURL(file);
-      img.src = url;
-      caption.textContent = 'Voici ton modèle : « ' + file.name + ' ». Garde cette photo prête — tu pourras l\u2019envoyer dès l\u2019ouverture des réservations, et on te répondra avec le prix.';
-      zone.hidden = false;
+(() => {
+  'use strict';
+
+  /* ===================================================================
+     CONFIGURATION — tout ce qui se modifie se trouve ici
+     =================================================================== */
+  const CONFIG = {
+    // Numéro WhatsApp au format international, sans + ni espaces (ex. '18095551234').
+    // Laissé vide : le bouton « Envoyer par WhatsApp » reste caché.
+    whatsappNumber: '',
+
+    // Liens des réseaux (à remplacer par les vrais comptes)
+    social: {
+      instagram: 'https://www.instagram.com/',
+      tiktok: 'https://www.tiktok.com/',
+      facebook: 'https://www.facebook.com/'
+    },
+
+    // Photo principale du hero : chemin d'image, ex. 'images/hero.jpg'. Vide = emplacement vide.
+    heroPhoto: '',
+
+    // Créneaux de réservation : de `open` h à `close` h, toutes les `stepMinutes` minutes
+    hours: { open: 9, close: 18, stepMinutes: 30 },
+
+    // Nombre de cartes visibles avant « Voir plus » (mobile et tablette)
+    initialVisibleCards: 2
+  };
+
+  /* Catalogue : nom, prix (en $) et photo de chaque modèle.
+     Pour ajouter une photo : photo: 'images/french-nails.jpg'. Vide = emplacement vide. */
+  const CATALOG = {
+    nails: {
+      label: 'Nails',
+      items: [
+        { id: 'french-nails',  name: 'French Nails', price: 35, photo: '' },
+        { id: 'chrome-nails',  name: 'Chrome Nails', price: 45, photo: '' },
+        { id: 'nail-art',      name: 'Nail Art',     price: 50, photo: '' },
+        { id: 'gel-nails',     name: 'Gel Nails',    price: 30, photo: '' }
+      ]
+    },
+    braids: {
+      label: 'Braids',
+      items: [
+        { id: 'cornrows',        name: 'Cornrows',        price: 60,  photo: '' },
+        { id: 'boho-braids',     name: 'Boho Braids',     price: 130, photo: '' },
+        { id: 'knotless-braids', name: 'Knotless Braids', price: 100, photo: '' },
+        { id: 'jumbo-braids',    name: 'Jumbo Braids',    price: 80,  photo: '' }
+      ]
+    }
+  };
+
+  /* ===================================================================
+     OUTILS
+     =================================================================== */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const pad = n => String(n).padStart(2, '0');
+  const formatPrice = price => '$' + price;
+  const toISODate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const findItem = (service, id) => (CATALOG[service]?.items || []).find(it => it.id === id);
+
+  /* ===================================================================
+     MENU MOBILE
+     =================================================================== */
+  const burger = $('.burger');
+  const nav = $('#site-nav');
+
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  }
+  burger.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', e => {
+    if (nav.classList.contains('is-open') && !e.target.closest('.site-header')) setMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); burger.focus(); }
+  });
+  window.matchMedia('(min-width: 900px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  /* ===================================================================
+     HERO + RÉSEAUX + ANNÉE
+     =================================================================== */
+  if (CONFIG.heroPhoto) {
+    const img = document.createElement('img');
+    img.src = CONFIG.heroPhoto;
+    img.alt = 'Dalina Hair & Nails';
+    $('#hero-photo').appendChild(img);
+    $('#hero-photo').removeAttribute('aria-hidden');
+  }
+
+  $$('[data-social]').forEach(link => {
+    const key = link.dataset.social;
+    if (key === 'whatsapp') {
+      link.href = 'https://wa.me/' + CONFIG.whatsappNumber;
+    } else if (CONFIG.social[key]) {
+      link.href = CONFIG.social[key];
+    }
+  });
+
+  $('#year').textContent = new Date().getFullYear();
+
+  /* ===================================================================
+     GALERIES (cartes générées depuis CATALOG)
+     =================================================================== */
+  function renderCards(service) {
+    const grid = $('#grid-' + service);
+    grid.innerHTML = CATALOG[service].items.map((it, i) => {
+      const extra = i >= CONFIG.initialVisibleCards ? ' card--extra' : '';
+      const photo = it.photo
+        ? `<div class="photo"><img src="${it.photo}" alt="${it.name}" loading="lazy"></div>`
+        : '<div class="photo" aria-hidden="true"></div>';
+      return `
+        <article class="card${extra}">
+          ${photo}
+          <div class="card__body">
+            <h3 class="card__name">${it.name}</h3>
+            <p class="card__price">${formatPrice(it.price)}</p>
+            <button type="button" class="btn btn--outline" data-service="${service}" data-model="${it.id}" aria-label="Réserver ${it.name}">Réserver</button>
+          </div>
+        </article>`;
+    }).join('');
+  }
+  Object.keys(CATALOG).forEach(renderCards);
+
+  // « Voir plus » / « Voir moins »
+  $$('.more').forEach(btn => {
+    const grid = $('#' + btn.getAttribute('aria-controls'));
+    if (grid.children.length <= CONFIG.initialVisibleCards) { btn.hidden = true; return; }
+    btn.addEventListener('click', () => {
+      const expanded = grid.classList.toggle('is-expanded');
+      btn.setAttribute('aria-expanded', String(expanded));
+      $('.more__label', btn).textContent = expanded ? 'Voir moins' : 'Voir plus';
     });
-  })();
+  });
+
+  // Onglet actif selon la section visible
+  const tabs = $$('.seg__btn');
+  function setActiveTab(id) {
+    tabs.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + id)));
+  }
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) setActiveTab(en.target.id); });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    ['nails', 'braids'].forEach(id => spy.observe(document.getElementById(id)));
+  }
+
+  /* ===================================================================
+     RÉSERVATION
+     =================================================================== */
+  const form = $('#booking-form');
+  const confirmBox = $('#confirmation');
+  const live = $('#live');
+  const els = {
+    name: $('#name'),
+    phone: $('#phone'),
+    model: $('#model'),
+    price: $('#price'),
+    date: $('#date'),
+    time: $('#time')
+  };
+
+  const currentService = () => form.elements.service.value;
+
+  function populateModels(service, selectedId = '') {
+    els.model.innerHTML =
+      '<option value="">Choisir un modèle</option>' +
+      CATALOG[service].items
+        .map(it => `<option value="${it.id}">${it.name} — ${formatPrice(it.price)}</option>`)
+        .join('');
+    els.model.value = selectedId;
+    updatePrice();
+  }
+
+  function updatePrice() {
+    const item = findItem(currentService(), els.model.value);
+    els.price.textContent = item ? formatPrice(item.price) : '—';
+  }
+
+  function buildTimeSlots() {
+    const { open, close, stepMinutes } = CONFIG.hours;
+    const now = new Date();
+    const isToday = els.date.value === toISODate(now);
+    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+    const previous = els.time.value;
+
+    let html = '<option value="">Choisir une heure</option>';
+    for (let m = open * 60; m < close * 60; m += stepMinutes) {
+      const label = `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+      const past = isToday && m <= nowMinutes;
+      html += `<option value="${label}"${past ? ' disabled' : ''}>${label}</option>`;
+    }
+    els.time.innerHTML = html;
+
+    els.time.value = previous;
+    if (els.time.selectedOptions[0]?.disabled) els.time.value = '';
+  }
+
+  // Validation
+  const rules = {
+    name: () => els.name.value.trim().length >= 2 ? '' : 'Entre ton nom complet.',
+    phone: () => {
+      const value = els.phone.value.trim();
+      const digits = value.replace(/\D/g, '');
+      return /^[+\d\s().-]+$/.test(value) && digits.length >= 8 ? '' : 'Entre un numéro de téléphone valide.';
+    },
+    model: () => els.model.value ? '' : 'Choisis un modèle.',
+    date: () => {
+      if (!els.date.value) return 'Choisis une date.';
+      return els.date.value < els.date.min ? 'Choisis une date à partir d’aujourd’hui.' : '';
+    },
+    time: () => els.time.value ? '' : 'Choisis une heure.'
+  };
+
+  function setError(key, message) {
+    $('#' + key + '-error').textContent = message;
+    els[key].setAttribute('aria-invalid', message ? 'true' : 'false');
+  }
+
+  Object.keys(rules).forEach(key => {
+    const clear = () => setError(key, '');
+    els[key].addEventListener('input', clear);
+    els[key].addEventListener('change', clear);
+  });
+
+  // Service → liste des modèles
+  $$('input[name="service"]', form).forEach(radio =>
+    radio.addEventListener('change', () => populateModels(currentService()))
+  );
+  els.model.addEventListener('change', updatePrice);
+  els.date.addEventListener('change', buildTimeSlots);
+
+  // Boutons « Réserver » des cartes → présélection du service et du modèle
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-model]');
+    if (!btn) return;
+
+    showForm();
+    const { service, model } = btn.dataset;
+    form.elements.service.value = service;
+    populateModels(service, model);
+    setError('model', '');
+
+    const item = findItem(service, model);
+    if (item) live.textContent = `${item.name}, ${formatPrice(item.price)}, sélectionné dans le formulaire de réservation.`;
+    $('#reservation').scrollIntoView({ block: 'start' });
+  });
+
+  function showForm() {
+    confirmBox.hidden = true;
+    form.hidden = false;
+  }
+
+  // Confirmation
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    let firstInvalid = null;
+    Object.keys(rules).forEach(key => {
+      const message = rules[key]();
+      setError(key, message);
+      if (message && !firstInvalid) firstInvalid = els[key];
+    });
+    if (firstInvalid) { firstInvalid.focus(); return; }
+
+    showConfirmation();
+  });
+
+  function showConfirmation() {
+    const service = currentService();
+    const item = findItem(service, els.model.value);
+    const [y, m, d] = els.date.value.split('-').map(Number);
+    const dateLabel = new Intl.DateTimeFormat('fr-FR', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    }).format(new Date(y, m - 1, d));
+
+    const rows = [
+      ['Service', CATALOG[service].label],
+      ['Modèle', item.name],
+      ['Prix', formatPrice(item.price)],
+      ['Date', dateLabel],
+      ['Heure', els.time.value],
+      ['Nom', els.name.value.trim()],
+      ['Téléphone', els.phone.value.trim()]
+    ];
+
+    $('#summary').innerHTML = '';
+    rows.forEach(([label, value]) => {
+      const dt = document.createElement('dt');
+      const dd = document.createElement('dd');
+      dt.textContent = label;
+      dd.textContent = value;
+      $('#summary').append(dt, dd);
+    });
+
+    const firstName = els.name.value.trim().split(/\s+/)[0];
+    $('#confirm-title').textContent = `Merci, ${firstName} !`;
+
+    const whatsappBtn = $('#whatsapp-send');
+    if (CONFIG.whatsappNumber) {
+      const text = [
+        'Bonjour Dalina Hair & Nails, je souhaite réserver :',
+        `- Service : ${CATALOG[service].label}`,
+        `- Modèle : ${item.name} (${formatPrice(item.price)})`,
+        `- Date : ${dateLabel}`,
+        `- Heure : ${els.time.value}`,
+        `- Nom : ${els.name.value.trim()}`,
+        `- Téléphone : ${els.phone.value.trim()}`
+      ].join('\n');
+      whatsappBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+      whatsappBtn.hidden = false;
+      $('#confirm-lead').textContent = 'Voici le récapitulatif. Envoie-le au salon par WhatsApp pour valider ta réservation.';
+    } else {
+      whatsappBtn.hidden = true;
+      $('#confirm-lead').textContent = 'Voici le récapitulatif de ta réservation.';
+    }
+
+    form.hidden = true;
+    confirmBox.hidden = false;
+    $('#reservation').scrollIntoView({ block: 'start' });
+    confirmBox.focus({ preventScroll: true });
+  }
+
+  $('#new-booking').addEventListener('click', () => {
+    form.reset();
+    populateModels(currentService());
+    buildTimeSlots();
+    Object.keys(rules).forEach(key => setError(key, ''));
+    showForm();
+    $('#reservation').scrollIntoView({ block: 'start' });
+  });
+
+  // Initialisation du formulaire
+  els.date.min = toISODate(new Date());
+  populateModels(currentService());
+  buildTimeSlots();
+})();
 </script>
 </body>
 </html>

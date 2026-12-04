@@ -801,7 +801,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
       f_name: 'Nom complet', f_phone: 'Téléphone', f_service: 'Service', f_model: 'Modèle choisi', f_price: 'Prix', f_date: 'Date', f_time: 'Heure', f_submit: 'Confirmer ma réservation',
       c_lead: 'Voici le récapitulatif de ta réservation.', c_lead_wa: 'Voici le récapitulatif. Envoie-le au salon par WhatsApp pour valider ta réservation.',
       c_whatsapp: 'Envoyer par WhatsApp', c_new: 'Nouvelle réservation', footer_rights: 'Tous droits réservés.',
-      reserve: 'Réserver', choose_model: 'Choisir un modèle', choose_time: 'Choisir une heure',
+      reserve: 'Réserver', price_to_add: 'Prix à ajouter', choose_model: 'Choisir un modèle', choose_time: 'Choisir une heure',
       err_name: 'Entre ton nom complet.', err_phone: 'Entre un numéro de téléphone valide.', err_model: 'Choisis un modèle.',
       err_date: 'Choisis une date.', err_date_past: 'Choisis une date à partir d’aujourd’hui.', err_time: 'Choisis une heure.',
       s_service: 'Service', s_model: 'Modèle', s_price: 'Prix', s_date: 'Date', s_time: 'Heure', s_name: 'Nom', s_phone: 'Téléphone',
@@ -816,7 +816,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
       f_name: 'Nombre completo', f_phone: 'Teléfono', f_service: 'Servicio', f_model: 'Modelo elegido', f_price: 'Precio', f_date: 'Fecha', f_time: 'Hora', f_submit: 'Confirmar mi reserva',
       c_lead: 'Aquí tienes el resumen de tu reserva.', c_lead_wa: 'Aquí tienes el resumen. Envíalo al salón por WhatsApp para confirmar tu reserva.',
       c_whatsapp: 'Enviar por WhatsApp', c_new: 'Nueva reserva', footer_rights: 'Todos los derechos reservados.',
-      reserve: 'Reservar', choose_model: 'Elegir un modelo', choose_time: 'Elegir una hora',
+      reserve: 'Reservar', price_to_add: 'Precio por añadir', choose_model: 'Elegir un modelo', choose_time: 'Elegir una hora',
       err_name: 'Escribe tu nombre completo.', err_phone: 'Escribe un número de teléfono válido.', err_model: 'Elige un modelo.',
       err_date: 'Elige una fecha.', err_date_past: 'Elige una fecha a partir de hoy.', err_time: 'Elige una hora.',
       s_service: 'Servicio', s_model: 'Modelo', s_price: 'Precio', s_date: 'Fecha', s_time: 'Hora', s_name: 'Nombre', s_phone: 'Teléfono',
@@ -831,7 +831,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
       f_name: 'Non konplè', f_phone: 'Telefòn', f_service: 'Sèvis', f_model: 'Modèl chwazi', f_price: 'Pri', f_date: 'Dat', f_time: 'Lè', f_submit: 'Konfime rezervasyon mwen',
       c_lead: 'Men rezime rezervasyon ou.', c_lead_wa: 'Men rezime a. Voye li bay salon an sou WhatsApp pou konfime rezervasyon ou.',
       c_whatsapp: 'Voye sou WhatsApp', c_new: 'Nouvo rezervasyon', footer_rights: 'Tout dwa rezève.',
-      reserve: 'Rezève', choose_model: 'Chwazi yon modèl', choose_time: 'Chwazi yon lè',
+      reserve: 'Rezève', price_to_add: 'Pri pou ajoute', choose_model: 'Chwazi yon modèl', choose_time: 'Chwazi yon lè',
       err_name: 'Antre non konplè ou.', err_phone: 'Antre yon nimewo telefòn ki valab.', err_model: 'Chwazi yon modèl.',
       err_date: 'Chwazi yon dat.', err_date_past: 'Chwazi yon dat apati jodi a.', err_time: 'Chwazi yon lè.',
       s_service: 'Sèvis', s_model: 'Modèl', s_price: 'Pri', s_date: 'Dat', s_time: 'Lè', s_name: 'Non', s_phone: 'Telefòn',
@@ -890,7 +890,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     hours: { open: 9, close: 18, stepMinutes: 30 },
 
     // Nombre de cartes visibles avant « Voir plus » (mobile et tablette)
-    initialVisibleCards: 2
+    initialVisibleCards: 6
   };
 
   /* Catalogue : nom, prix (en $) et photo de chaque modèle.
@@ -902,7 +902,9 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
         { id: 'french-nails',  name: 'French Nails', price: 35, photo: '' },
         { id: 'chrome-nails',  name: 'Chrome Nails', price: 45, photo: '' },
         { id: 'nail-art',      name: 'Nail Art',     price: 50, photo: '' },
-        { id: 'gel-nails',     name: 'Gel Nails',    price: 30, photo: '' }
+        { id: 'gel-nails',     name: 'Gel Nails',    price: 30, photo: '' },
+        { id: 'nude-glossy',   name: 'Nude Glossy',  price: null, photo: '' },
+        { id: 'amande-longue', name: 'Amande Longue', price: null, photo: '' }
       ]
     },
     braids: {
@@ -911,7 +913,9 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
         { id: 'cornrows',        name: 'Cornrows',        price: 60,  photo: '' },
         { id: 'boho-braids',     name: 'Boho Braids',     price: 130, photo: '' },
         { id: 'knotless-braids', name: 'Knotless Braids', price: 100, photo: '' },
-        { id: 'jumbo-braids',    name: 'Jumbo Braids',    price: 80,  photo: '' }
+        { id: 'jumbo-braids',    name: 'Jumbo Braids',    price: 80,  photo: '' },
+        { id: 'box-braids',      name: 'Box Braids',      price: null, photo: '' },
+        { id: 'fulani-braids',   name: 'Fulani Braids',   price: null, photo: '' }
       ]
     }
   };
@@ -922,7 +926,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const pad = n => String(n).padStart(2, '0');
-  const formatPrice = price => '$' + price;
+  const formatPrice = price => price == null ? t('price_to_add') : '$' + price;
   const toISODate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const findItem = (service, id) => (CATALOG[service]?.items || []).find(it => it.id === id);
 
@@ -1002,17 +1006,25 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     });
   });
 
-  // Onglet actif selon la section visible
+  // Onglets Nails / Braids : n'afficher que la catégorie choisie (6 modèles)
   const tabs = $$('.seg__btn');
   function setActiveTab(id) {
     tabs.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + id)));
   }
-  if ('IntersectionObserver' in window) {
-    const spy = new IntersectionObserver(entries => {
-      entries.forEach(en => { if (en.isIntersecting) setActiveTab(en.target.id); });
-    }, { rootMargin: '-35% 0px -60% 0px' });
-    ['nails', 'braids'].forEach(id => spy.observe(document.getElementById(id)));
+  function showCategory(id) {
+    ['nails', 'braids'].forEach(cat => {
+      document.getElementById(cat).hidden = cat !== id;
+    });
+    setActiveTab(id);
   }
+  tabs.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    showCategory(a.getAttribute('href').slice(1));
+    document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView({ block: 'start' });
+  }));
+  showCategory('nails');
+  // Les liens Nails / Tresses du menu affichent aussi la bonne catégorie
+  $$('.nav__link[href="#nails"], .nav__link[href="#braids"]').forEach(a => a.addEventListener('click', () => showCategory(a.getAttribute('href').slice(1))));
 
   // Langue sauvegardée (français par défaut)
   try { const saved = localStorage.getItem('dalina-lang'); if (saved && I18N[saved]) currentLang = saved; } catch (e) {}

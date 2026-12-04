@@ -918,9 +918,9 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
   function applyLang(lang) {
     currentLang = I18N[lang] ? lang : 'fr';
     document.documentElement.lang = currentLang === 'ht' ? 'ht' : currentLang;
-    $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (I18N[currentLang][k]) el.textContent = I18N[currentLang][k]; });
-    $('#lang-current').textContent = I18N[currentLang].lang_name;
-    $$('#lang-menu button').forEach(b => b.setAttribute('aria-current', String(b.dataset.lang === currentLang)));
+    document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (I18N[currentLang][k]) el.textContent = I18N[currentLang][k]; });
+    document.getElementById('lang-current').textContent = I18N[currentLang].lang_name;
+    document.querySelectorAll('#lang-menu button').forEach(b => b.setAttribute('aria-current', String(b.dataset.lang === currentLang)));
     els.name.placeholder = t('ph_name'); els.phone.placeholder = t('ph_phone');
     try { localStorage.setItem('dalina-lang', currentLang); } catch (e) {}
     // Re-rendre les cartes et les listes pour traduire les boutons et les placeholders
@@ -931,7 +931,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     buildTimeSlots();
   }
   // Menu langue : bouton triangle inversé ▼
-  const langBtn = $('#lang-btn'), langMenu = $('#lang-menu');
+  const langBtn = document.getElementById('lang-btn'), langMenu = document.getElementById('lang-menu');
   function setLangMenu(open) {
     langMenu.hidden = !open;
     langBtn.setAttribute('aria-expanded', String(open));

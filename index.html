@@ -118,7 +118,7 @@ img { max-width: 100%; }
   width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: right center;
+  object-position: center top;
   display: block;
 }
 
@@ -236,13 +236,16 @@ img { max-width: 100%; }
 /* ---------- 5. HERO ---------- */
 .hero {
   position: relative;
-  padding: 28px 0 32px;
-  min-height: 330px;
+  padding: 0;
+  min-height: 0;
 }
 .hero__text {
-  position: relative;
-  z-index: 1;
-  max-width: 58%;
+  position: absolute;
+  top: 20px;
+  left: 18px;
+  right: 18px;
+  z-index: 2;
+  max-width: 62%;
 }
 .hero__title {
   margin: 0;
@@ -280,11 +283,10 @@ img { max-width: 100%; }
   color: var(--text-soft);
 }
 .hero__photo {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 65%;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 828 / 994;
+  margin-top: 0;
   background: var(--pink-soft);
 }
 
@@ -600,12 +602,12 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
 @media (min-width: 640px) {
   .container { padding-inline: 28px; }
 
-  .hero { min-height: 420px; padding: 48px 0 52px; }
-  .hero__text { max-width: 54%; }
+  .hero { min-height: 0; padding: 0; }
+  .hero__text { top: 28px; left: 28px; right: 28px; max-width: 55%; }
   .hero__title { font-size: 4rem; }
   .hero__tag { font-size: 1.05rem; }
   .hero__desc { max-width: 34ch; font-size: .95rem; }
-  .hero__photo { width: 65%; }
+  .hero__photo { width: 100%; aspect-ratio: 828 / 994; }
 
   .section__title { font-size: 2rem; }
   .grid { gap: 18px; }
@@ -639,23 +641,22 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
   .nav__link { min-height: 44px; border: 0; font-size: .92rem; }
   .nav__cta { width: auto; margin: 0; }
 
-  .hero { min-height: 0; padding: 56px 0 64px; }
+  .hero { min-height: 0; padding: 0; }
   .hero__inner {
-    display: grid;
-    grid-template-columns: 1.05fr .95fr;
-    align-items: center;
-    gap: 56px;
+    display: block;
+    position: relative;
   }
-  .hero__text { max-width: none; }
+  .hero__text { top: 48px; left: 32px; right: 32px; max-width: 520px; }
   .hero__title { font-size: 5.2rem; }
   .hero__tag { font-size: 1.2rem; }
   .hero__desc { max-width: 38ch; font-size: 1.05rem; }
   .hero__photo {
     position: relative;
     width: 100%;
-    aspect-ratio: 5 / 6;
-    border-radius: 16px;
+    aspect-ratio: 21 / 9;
+    border-radius: 0;
   }
+  .hero__photo img { object-fit: cover; object-position: top center; }
 
   .seg { margin-top: 8px; }
   .section { padding-top: 40px; }

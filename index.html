@@ -726,6 +726,8 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
 
   <!-- ========== HERO ========== -->
   <section class="hero" id="accueil" aria-labelledby="hero-title">
+    <!-- Emplacement de la photo principale : hors de .hero__inner, ancré à .hero -->
+    <div class="photo hero__photo" id="hero-photo" aria-hidden="true"></div>
     <div class="container hero__inner">
       <div class="hero__text">
         <h1 class="hero__title" id="hero-title">Dalina <span>Hair &amp; Nails</span></h1>
@@ -737,8 +739,6 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
       </div>
-      <!-- Emplacement vide de la photo principale -->
-      <div class="photo hero__photo" id="hero-photo" aria-hidden="true"></div>
     </div>
   </section>
 

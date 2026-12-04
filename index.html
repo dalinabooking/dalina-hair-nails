@@ -747,12 +747,11 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
   </section>
 
   <!-- ========== ONGLETS ========== -->
-  <div class="container">
-    <nav class="seg" aria-label="Catégories">
-      <a class="seg__btn" href="#nails" aria-current="true" data-i18n="nav_nails">Nails</a>
-      <a class="seg__btn" href="#braids" aria-current="false" data-i18n="nav_braids">Braids</a>
-    </nav>
-  </div>
+  <!-- Les onglets sont hors de .container : sinon leur parent ne fait que leur hauteur et le sticky ne peut pas coller -->
+  <nav class="seg" aria-label="Catégories">
+    <a class="seg__btn" href="#nails" aria-current="true" data-i18n="nav_nails">Nails</a>
+    <a class="seg__btn" href="#braids" aria-current="false" data-i18n="nav_braids">Braids</a>
+  </nav>
 
   <!-- ========== NAILS ========== -->
   <section class="section" id="nails" aria-labelledby="nails-title">

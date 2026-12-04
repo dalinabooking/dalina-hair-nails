@@ -697,12 +697,12 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
 
     <div class="lang-switcher">
       <button class="lang-btn" type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">
-        <span id="lang-current">Français</span><span class="lang-tri" aria-hidden="true">▼</span>
+        <span id="lang-current">FR</span><span class="lang-tri" aria-hidden="true">▼</span>
       </button>
       <ul class="lang-menu" id="lang-menu" role="menu" hidden>
-        <li><button type="button" role="menuitem" data-lang="fr" aria-current="true">Français</button></li>
-        <li><button type="button" role="menuitem" data-lang="es" aria-current="false">Español</button></li>
-        <li><button type="button" role="menuitem" data-lang="ht" aria-current="false">Kreyòl Ayisyen</button></li>
+        <li><button type="button" role="menuitem" data-lang="fr" aria-current="true" aria-label="Français">FR</button></li>
+        <li><button type="button" role="menuitem" data-lang="es" aria-current="false" aria-label="Español">ES</button></li>
+        <li><button type="button" role="menuitem" data-lang="ht" aria-current="false" aria-label="Kreyòl Ayisyen">HT</button></li>
       </ul>
     </div>
 
@@ -868,7 +868,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
   'use strict';
   const I18N = {
     fr: {
-      lang_name: 'Français', nav_home: 'Accueil', nav_nails: 'Nails', nav_braids: 'Tresses', nav_contact: 'Contact', nav_book: 'Réserver',
+      lang_name: 'FR', nav_home: 'Accueil', nav_nails: 'Nails', nav_braids: 'Tresses', nav_contact: 'Contact', nav_book: 'Réserver',
       hero_tag: 'Beauté • Style • Confiance', hero_desc: 'Découvre nos services, explore nos modèles et réserve ton rendez-vous.', hero_cta: 'Réserver maintenant',
       sec_nails_a: 'Nos', sec_braids_a: 'Nos', sec_braids_b: 'Tresses', see_more: 'Voir plus', see_less: 'Voir moins',
       book_title: 'Réserve ton rendez-vous', book_lead: 'Choisis ton service, ton modèle et ta date.',
@@ -883,7 +883,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
       ph_name: 'Ex. Marie Dupont', ph_phone: 'Ex. +1 809 555 1234'
     },
     es: {
-      lang_name: 'Español', nav_home: 'Inicio', nav_nails: 'Uñas', nav_braids: 'Trenzas', nav_contact: 'Contacto', nav_book: 'Reservar',
+      lang_name: 'ES', nav_home: 'Inicio', nav_nails: 'Uñas', nav_braids: 'Trenzas', nav_contact: 'Contacto', nav_book: 'Reservar',
       hero_tag: 'Belleza • Estilo • Confianza', hero_desc: 'Descubre nuestros servicios, explora nuestros modelos y reserva tu cita.', hero_cta: 'Reservar ahora',
       sec_nails_a: 'Nuestras', sec_braids_a: 'Nuestras', sec_braids_b: 'Trenzas', see_more: 'Ver más', see_less: 'Ver menos',
       book_title: 'Reserva tu cita', book_lead: 'Elige tu servicio, tu modelo y tu fecha.',
@@ -898,7 +898,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
       ph_name: 'Ej. María Dupont', ph_phone: 'Ej. +1 809 555 1234'
     },
     ht: {
-      lang_name: 'Kreyòl Ayisyen', nav_home: 'Akèy', nav_nails: 'Zong', nav_braids: 'Trese', nav_contact: 'Kontak', nav_book: 'Rezève',
+      lang_name: 'HT', nav_home: 'Akèy', nav_nails: 'Zong', nav_braids: 'Trese', nav_contact: 'Kontak', nav_book: 'Rezève',
       hero_tag: 'Bote • Stil • Konfyans', hero_desc: 'Dekouvri sèvis nou yo, eksplore modèl nou yo epi rezève randevou ou.', hero_cta: 'Rezève kounye a',
       sec_nails_a: 'Zong', sec_braids_a: 'Trese', sec_braids_b: 'nou yo', see_more: 'Wè plis', see_less: 'Wè mwens',
       book_title: 'Rezève randevou ou', book_lead: 'Chwazi sèvis ou, modèl ou ak dat ou.',

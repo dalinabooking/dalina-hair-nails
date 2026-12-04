@@ -570,6 +570,31 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
 }
 .footer__copy { margin: 6px 0 0; color: #6B6B6B; font-size: .78rem; }
 
+/* ---------- LANGUE ---------- */
+.lang-switcher { position: relative; }
+.lang-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 0 12px;
+  background: var(--white); color: var(--ink);
+  border: 1.5px solid var(--magenta); border-radius: 999px;
+  font: 600 .85rem/1 var(--font-body); cursor: pointer; white-space: nowrap;
+}
+.lang-btn .lang-tri { color: var(--magenta); font-size: .65rem; }
+.lang-menu {
+  position: absolute; top: calc(100% + 8px); right: 0; min-width: 190px;
+  margin: 0; padding: 6px; list-style: none;
+  background: var(--white); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(23,23,23,.14); z-index: 60;
+}
+.lang-menu[hidden] { display: none; }
+.lang-menu button {
+  display: block; width: 100%; padding: 10px 12px; text-align: left;
+  background: none; border: 0; border-radius: 8px;
+  font: 500 .92rem/1.3 var(--font-body); color: var(--ink); cursor: pointer;
+}
+.lang-menu button:hover { background: var(--pink-soft); }
+.lang-menu button[aria-current="true"] { color: var(--magenta); font-weight: 700; }
+
 /* ---------- 10. TABLETTE (≥ 640px) ---------- */
 @media (min-width: 640px) {
   .container { padding-inline: 28px; }
@@ -662,13 +687,24 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
 
     <nav class="nav" id="site-nav" aria-label="Navigation principale">
       <ul class="nav__list">
-        <li><a class="nav__link" href="#accueil">Accueil</a></li>
-        <li><a class="nav__link" href="#nails">Nails</a></li>
-        <li><a class="nav__link" href="#braids">Tresses</a></li>
-        <li><a class="nav__link" href="#contact">Contact</a></li>
+        <li><a class="nav__link" href="#accueil" data-i18n="nav_home">Accueil</a></li>
+        <li><a class="nav__link" href="#nails" data-i18n="nav_nails">Nails</a></li>
+        <li><a class="nav__link" href="#braids" data-i18n="nav_braids">Tresses</a></li>
+        <li><a class="nav__link" href="#contact" data-i18n="nav_contact">Contact</a></li>
       </ul>
-      <a class="btn btn--solid nav__cta" href="#reservation">Réserver</a>
+      <a class="btn btn--solid nav__cta" href="#reservation" data-i18n="nav_book">Réserver</a>
     </nav>
+
+    <div class="lang-switcher">
+      <button class="lang-btn" type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">
+        <span id="lang-current">Français</span><span class="lang-tri" aria-hidden="true">▼</span>
+      </button>
+      <ul class="lang-menu" id="lang-menu" role="menu" hidden>
+        <li><button type="button" role="menuitem" data-lang="fr" aria-current="true">Français</button></li>
+        <li><button type="button" role="menuitem" data-lang="es" aria-current="false">Español</button></li>
+        <li><button type="button" role="menuitem" data-lang="ht" aria-current="false">Kreyòl Ayisyen</button></li>
+      </ul>
+    </div>
 
     <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
       <span></span><span></span><span></span>
@@ -683,11 +719,11 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     <div class="container hero__inner">
       <div class="hero__text">
         <h1 class="hero__title" id="hero-title">Dalina <span>Hair &amp; Nails</span></h1>
-        <p class="hero__tag">Beauté • Style • Confiance</p>
+        <p class="hero__tag" data-i18n="hero_tag">Beauté • Style • Confiance</p>
         <span class="hero__rule" aria-hidden="true"></span>
-        <p class="hero__desc">Découvre nos services, explore nos modèles et réserve ton rendez-vous.</p>
+        <p class="hero__desc" data-i18n="hero_desc">Découvre nos services, explore nos modèles et réserve ton rendez-vous.</p>
         <a class="btn btn--solid" href="#reservation">
-          Réserver maintenant
+          <span data-i18n="hero_cta">Réserver maintenant</span>
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
       </div>
@@ -699,8 +735,8 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
   <!-- ========== ONGLETS ========== -->
   <div class="container">
     <nav class="seg" aria-label="Catégories">
-      <a class="seg__btn" href="#nails" aria-current="true">Nails</a>
-      <a class="seg__btn" href="#braids" aria-current="false">Braids</a>
+      <a class="seg__btn" href="#nails" aria-current="true" data-i18n="nav_nails">Nails</a>
+      <a class="seg__btn" href="#braids" aria-current="false" data-i18n="nav_braids">Braids</a>
     </nav>
   </div>
 
@@ -708,9 +744,9 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
   <section class="section" id="nails" aria-labelledby="nails-title">
     <div class="container">
       <div class="section__head">
-        <h2 class="section__title" id="nails-title">Nos <span>Nails</span></h2>
+        <h2 class="section__title" id="nails-title"><span data-i18n="sec_nails_a">Nos</span> <span>Nails</span></h2>
         <button type="button" class="more" aria-expanded="false" aria-controls="grid-nails">
-          <span class="more__label">Voir plus</span>
+          <span class="more__label" data-i18n="see_more">Voir plus</span>
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
         </button>
       </div>
@@ -722,9 +758,9 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
   <section class="section" id="braids" aria-labelledby="braids-title">
     <div class="container">
       <div class="section__head">
-        <h2 class="section__title" id="braids-title">Nos <span>Tresses</span></h2>
+        <h2 class="section__title" id="braids-title"><span data-i18n="sec_braids_a">Nos</span> <span data-i18n="sec_braids_b">Tresses</span></h2>
         <button type="button" class="more" aria-expanded="false" aria-controls="grid-braids">
-          <span class="more__label">Voir plus</span>
+          <span class="more__label" data-i18n="see_more">Voir plus</span>
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
         </button>
       </div>
@@ -739,66 +775,66 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
         <div class="booking__head">
           <svg class="icon booking__icon" aria-hidden="true"><use href="#i-calendar"/></svg>
           <div>
-            <h2 class="booking__title" id="booking-title">Réserve ton rendez-vous</h2>
-            <p class="booking__lead">Choisis ton service, ton modèle et ta date.</p>
+            <h2 class="booking__title" id="booking-title" data-i18n="book_title">Réserve ton rendez-vous</h2>
+            <p class="booking__lead" data-i18n="book_lead">Choisis ton service, ton modèle et ta date.</p>
           </div>
         </div>
 
         <form class="form" id="booking-form" novalidate>
           <div class="field">
-            <label class="label" for="name">Nom complet</label>
+            <label class="label" for="name" data-i18n="f_name">Nom complet</label>
             <input class="control" id="name" name="name" type="text" autocomplete="name" placeholder="Ex. Marie Dupont" aria-describedby="name-error" required>
             <p class="error" id="name-error" role="alert"></p>
           </div>
 
           <div class="field">
-            <label class="label" for="phone">Téléphone</label>
+            <label class="label" for="phone" data-i18n="f_phone">Téléphone</label>
             <input class="control" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex. +1 809 555 1234" aria-describedby="phone-error" required>
             <p class="error" id="phone-error" role="alert"></p>
           </div>
 
           <div class="field field--full" role="radiogroup" aria-labelledby="service-label">
-            <span class="label" id="service-label">Service</span>
+            <span class="label" id="service-label" data-i18n="f_service">Service</span>
             <div class="pills">
-              <label class="pill"><input type="radio" name="service" value="nails" checked><span>Nails</span></label>
-              <label class="pill"><input type="radio" name="service" value="braids"><span>Braids</span></label>
+              <label class="pill"><input type="radio" name="service" value="nails" checked><span data-i18n="nav_nails">Nails</span></label>
+              <label class="pill"><input type="radio" name="service" value="braids"><span data-i18n="nav_braids">Braids</span></label>
             </div>
           </div>
 
           <div class="field">
-            <label class="label" for="model">Modèle choisi</label>
+            <label class="label" for="model" data-i18n="f_model">Modèle choisi</label>
             <select class="control" id="model" name="model" aria-describedby="model-error" required></select>
             <p class="error" id="model-error" role="alert"></p>
           </div>
 
           <div class="field">
-            <span class="label" id="price-label">Prix</span>
+            <span class="label" id="price-label" data-i18n="f_price">Prix</span>
             <output class="control control--static" id="price" for="model" aria-labelledby="price-label">—</output>
           </div>
 
           <div class="field">
-            <label class="label" for="date">Date</label>
+            <label class="label" for="date" data-i18n="f_date">Date</label>
             <input class="control" id="date" name="date" type="date" aria-describedby="date-error" required>
             <p class="error" id="date-error" role="alert"></p>
           </div>
 
           <div class="field">
-            <label class="label" for="time">Heure</label>
+            <label class="label" for="time" data-i18n="f_time">Heure</label>
             <select class="control" id="time" name="time" aria-describedby="time-error" required></select>
             <p class="error" id="time-error" role="alert"></p>
           </div>
 
-          <button class="btn btn--solid form__submit" type="submit">Confirmer ma réservation</button>
+          <button class="btn btn--solid form__submit" type="submit" data-i18n="f_submit">Confirmer ma réservation</button>
         </form>
 
         <!-- Récapitulatif (affiché après validation du formulaire) -->
         <div class="confirm" id="confirmation" tabindex="-1" hidden>
           <h3 class="confirm__title" id="confirm-title">Merci !</h3>
-          <p class="confirm__lead" id="confirm-lead">Voici le récapitulatif de ta réservation.</p>
+          <p class="confirm__lead" id="confirm-lead" data-i18n="c_lead">Voici le récapitulatif de ta réservation.</p>
           <dl class="summary" id="summary"></dl>
           <div class="confirm__actions">
-            <a class="btn btn--solid" id="whatsapp-send" href="#" target="_blank" rel="noopener noreferrer" hidden>Envoyer par WhatsApp</a>
-            <button class="btn btn--outline" type="button" id="new-booking">Nouvelle réservation</button>
+            <a class="btn btn--solid" id="whatsapp-send" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="c_whatsapp">Envoyer par WhatsApp</a>
+            <button class="btn btn--outline" type="button" id="new-booking" data-i18n="c_new">Nouvelle réservation</button>
           </div>
         </div>
       </div>
@@ -821,7 +857,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
       <span class="footer__rule" aria-hidden="true"></span>
     </div>
     <p class="footer__brand">Dalina Hair &amp; Nails</p>
-    <p class="footer__copy">© <span id="year">2026</span> Dalina Hair &amp; Nails. Tous droits réservés.</p>
+    <p class="footer__copy">© <span id="year">2026</span> Dalina Hair &amp; Nails. <span data-i18n="footer_rights">Tous droits réservés.</span></p>
   </div>
 </footer>
 
@@ -830,6 +866,86 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
 <script>
 (() => {
   'use strict';
+  const I18N = {
+    fr: {
+      lang_name: 'Français', nav_home: 'Accueil', nav_nails: 'Nails', nav_braids: 'Tresses', nav_contact: 'Contact', nav_book: 'Réserver',
+      hero_tag: 'Beauté • Style • Confiance', hero_desc: 'Découvre nos services, explore nos modèles et réserve ton rendez-vous.', hero_cta: 'Réserver maintenant',
+      sec_nails_a: 'Nos', sec_braids_a: 'Nos', sec_braids_b: 'Tresses', see_more: 'Voir plus', see_less: 'Voir moins',
+      book_title: 'Réserve ton rendez-vous', book_lead: 'Choisis ton service, ton modèle et ta date.',
+      f_name: 'Nom complet', f_phone: 'Téléphone', f_service: 'Service', f_model: 'Modèle choisi', f_price: 'Prix', f_date: 'Date', f_time: 'Heure', f_submit: 'Confirmer ma réservation',
+      c_lead: 'Voici le récapitulatif de ta réservation.', c_lead_wa: 'Voici le récapitulatif. Envoie-le au salon par WhatsApp pour valider ta réservation.',
+      c_whatsapp: 'Envoyer par WhatsApp', c_new: 'Nouvelle réservation', footer_rights: 'Tous droits réservés.',
+      reserve: 'Réserver', choose_model: 'Choisir un modèle', choose_time: 'Choisir une heure',
+      err_name: 'Entre ton nom complet.', err_phone: 'Entre un numéro de téléphone valide.', err_model: 'Choisis un modèle.',
+      err_date: 'Choisis une date.', err_date_past: 'Choisis une date à partir d’aujourd’hui.', err_time: 'Choisis une heure.',
+      s_service: 'Service', s_model: 'Modèle', s_price: 'Prix', s_date: 'Date', s_time: 'Heure', s_name: 'Nom', s_phone: 'Téléphone',
+      wa_intro: 'Bonjour Dalina Hair & Nails, je souhaite réserver :', thanks: 'Merci, {name} !', model_selected: '{name}, {price}, sélectionné dans le formulaire de réservation.',
+      ph_name: 'Ex. Marie Dupont', ph_phone: 'Ex. +1 809 555 1234'
+    },
+    es: {
+      lang_name: 'Español', nav_home: 'Inicio', nav_nails: 'Uñas', nav_braids: 'Trenzas', nav_contact: 'Contacto', nav_book: 'Reservar',
+      hero_tag: 'Belleza • Estilo • Confianza', hero_desc: 'Descubre nuestros servicios, explora nuestros modelos y reserva tu cita.', hero_cta: 'Reservar ahora',
+      sec_nails_a: 'Nuestras', sec_braids_a: 'Nuestras', sec_braids_b: 'Trenzas', see_more: 'Ver más', see_less: 'Ver menos',
+      book_title: 'Reserva tu cita', book_lead: 'Elige tu servicio, tu modelo y tu fecha.',
+      f_name: 'Nombre completo', f_phone: 'Teléfono', f_service: 'Servicio', f_model: 'Modelo elegido', f_price: 'Precio', f_date: 'Fecha', f_time: 'Hora', f_submit: 'Confirmar mi reserva',
+      c_lead: 'Aquí tienes el resumen de tu reserva.', c_lead_wa: 'Aquí tienes el resumen. Envíalo al salón por WhatsApp para confirmar tu reserva.',
+      c_whatsapp: 'Enviar por WhatsApp', c_new: 'Nueva reserva', footer_rights: 'Todos los derechos reservados.',
+      reserve: 'Reservar', choose_model: 'Elegir un modelo', choose_time: 'Elegir una hora',
+      err_name: 'Escribe tu nombre completo.', err_phone: 'Escribe un número de teléfono válido.', err_model: 'Elige un modelo.',
+      err_date: 'Elige una fecha.', err_date_past: 'Elige una fecha a partir de hoy.', err_time: 'Elige una hora.',
+      s_service: 'Servicio', s_model: 'Modelo', s_price: 'Precio', s_date: 'Fecha', s_time: 'Hora', s_name: 'Nombre', s_phone: 'Teléfono',
+      wa_intro: 'Hola Dalina Hair & Nails, quiero reservar:', thanks: '¡Gracias, {name}!', model_selected: '{name}, {price}, seleccionado en el formulario de reserva.',
+      ph_name: 'Ej. María Dupont', ph_phone: 'Ej. +1 809 555 1234'
+    },
+    ht: {
+      lang_name: 'Kreyòl Ayisyen', nav_home: 'Akèy', nav_nails: 'Zong', nav_braids: 'Trese', nav_contact: 'Kontak', nav_book: 'Rezève',
+      hero_tag: 'Bote • Stil • Konfyans', hero_desc: 'Dekouvri sèvis nou yo, eksplore modèl nou yo epi rezève randevou ou.', hero_cta: 'Rezève kounye a',
+      sec_nails_a: 'Zong', sec_braids_a: 'Trese', sec_braids_b: 'nou yo', see_more: 'Wè plis', see_less: 'Wè mwens',
+      book_title: 'Rezève randevou ou', book_lead: 'Chwazi sèvis ou, modèl ou ak dat ou.',
+      f_name: 'Non konplè', f_phone: 'Telefòn', f_service: 'Sèvis', f_model: 'Modèl chwazi', f_price: 'Pri', f_date: 'Dat', f_time: 'Lè', f_submit: 'Konfime rezervasyon mwen',
+      c_lead: 'Men rezime rezervasyon ou.', c_lead_wa: 'Men rezime a. Voye li bay salon an sou WhatsApp pou konfime rezervasyon ou.',
+      c_whatsapp: 'Voye sou WhatsApp', c_new: 'Nouvo rezervasyon', footer_rights: 'Tout dwa rezève.',
+      reserve: 'Rezève', choose_model: 'Chwazi yon modèl', choose_time: 'Chwazi yon lè',
+      err_name: 'Antre non konplè ou.', err_phone: 'Antre yon nimewo telefòn ki valab.', err_model: 'Chwazi yon modèl.',
+      err_date: 'Chwazi yon dat.', err_date_past: 'Chwazi yon dat apati jodi a.', err_time: 'Chwazi yon lè.',
+      s_service: 'Sèvis', s_model: 'Modèl', s_price: 'Pri', s_date: 'Dat', s_time: 'Lè', s_name: 'Non', s_phone: 'Telefòn',
+      wa_intro: 'Bonjou Dalina Hair & Nails, mwen vle rezève:', thanks: 'Mèsi, {name}!', model_selected: '{name}, {price}, chwazi nan fòm rezervasyon an.',
+      ph_name: 'Eg. Marie Dupont', ph_phone: 'Eg. +1 809 555 1234'
+    }
+  };
+  let currentLang = 'fr';
+  const t = key => (I18N[currentLang] && I18N[currentLang][key]) || I18N.fr[key] || key;
+  function applyLang(lang) {
+    currentLang = I18N[lang] ? lang : 'fr';
+    document.documentElement.lang = currentLang === 'ht' ? 'ht' : currentLang;
+    $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (I18N[currentLang][k]) el.textContent = I18N[currentLang][k]; });
+    $('#lang-current').textContent = I18N[currentLang].lang_name;
+    $$('#lang-menu button').forEach(b => b.setAttribute('aria-current', String(b.dataset.lang === currentLang)));
+    els.name.placeholder = t('ph_name'); els.phone.placeholder = t('ph_phone');
+    try { localStorage.setItem('dalina-lang', currentLang); } catch (e) {}
+    // Re-rendre les cartes et les listes pour traduire les boutons et les placeholders
+    const svc = currentService();
+    const sel = els.model.value;
+    Object.keys(CATALOG).forEach(renderCards);
+    populateModels(svc, sel);
+    buildTimeSlots();
+  }
+  // Menu langue : bouton triangle inversé ▼
+  const langBtn = $('#lang-btn'), langMenu = $('#lang-menu');
+  function setLangMenu(open) {
+    langMenu.hidden = !open;
+    langBtn.setAttribute('aria-expanded', String(open));
+  }
+  langBtn.addEventListener('click', e => { e.stopPropagation(); setLangMenu(langMenu.hidden); });
+  langMenu.addEventListener('click', e => {
+    const b = e.target.closest('button[data-lang]');
+    if (!b) return;
+    applyLang(b.dataset.lang);
+    setLangMenu(false);
+  });
+  document.addEventListener('click', e => { if (!langMenu.hidden && !e.target.closest('.lang-switcher')) setLangMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !langMenu.hidden) { setLangMenu(false); langBtn.focus(); } });
+
 
   /* ===================================================================
      CONFIGURATION — tout ce qui se modifie se trouve ici
@@ -948,7 +1064,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
           <div class="card__body">
             <h3 class="card__name">${it.name}</h3>
             <p class="card__price">${formatPrice(it.price)}</p>
-            <button type="button" class="btn btn--outline" data-service="${service}" data-model="${it.id}" aria-label="Réserver ${it.name}">Réserver</button>
+            <button type="button" class="btn btn--outline" data-service="${service}" data-model="${it.id}" aria-label="${t('reserve')} ${it.name}">${t('reserve')}</button>
           </div>
         </article>`;
     }).join('');
@@ -962,7 +1078,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     btn.addEventListener('click', () => {
       const expanded = grid.classList.toggle('is-expanded');
       btn.setAttribute('aria-expanded', String(expanded));
-      $('.more__label', btn).textContent = expanded ? 'Voir moins' : 'Voir plus';
+      $('.more__label', btn).textContent = expanded ? t('see_less') : t('see_more');
     });
   });
 
@@ -997,7 +1113,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
 
   function populateModels(service, selectedId = '') {
     els.model.innerHTML =
-      '<option value="">Choisir un modèle</option>' +
+      '<option value="">' + t('choose_model') + '</option>' +
       CATALOG[service].items
         .map(it => `<option value="${it.id}">${it.name} — ${formatPrice(it.price)}</option>`)
         .join('');
@@ -1017,7 +1133,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     const nowMinutes = now.getHours() * 60 + now.getMinutes();
     const previous = els.time.value;
 
-    let html = '<option value="">Choisir une heure</option>';
+    let html = '<option value="">' + t('choose_time') + '</option>';
     for (let m = open * 60; m < close * 60; m += stepMinutes) {
       const label = `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
       const past = isToday && m <= nowMinutes;
@@ -1031,18 +1147,18 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
 
   // Validation
   const rules = {
-    name: () => els.name.value.trim().length >= 2 ? '' : 'Entre ton nom complet.',
+    name: () => els.name.value.trim().length >= 2 ? '' : t('err_name'),
     phone: () => {
       const value = els.phone.value.trim();
       const digits = value.replace(/\D/g, '');
-      return /^[+\d\s().-]+$/.test(value) && digits.length >= 8 ? '' : 'Entre un numéro de téléphone valide.';
+      return /^[+\d\s().-]+$/.test(value) && digits.length >= 8 ? '' : t('err_phone');
     },
-    model: () => els.model.value ? '' : 'Choisis un modèle.',
+    model: () => els.model.value ? '' : t('err_model'),
     date: () => {
-      if (!els.date.value) return 'Choisis une date.';
-      return els.date.value < els.date.min ? 'Choisis une date à partir d’aujourd’hui.' : '';
+      if (!els.date.value) return t('err_date');
+      return els.date.value < els.date.min ? t('err_date_past') : '';
     },
-    time: () => els.time.value ? '' : 'Choisis une heure.'
+    time: () => els.time.value ? '' : t('err_time')
   };
 
   function setError(key, message) {
@@ -1075,7 +1191,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     setError('model', '');
 
     const item = findItem(service, model);
-    if (item) live.textContent = `${item.name}, ${formatPrice(item.price)}, sélectionné dans le formulaire de réservation.`;
+    if (item) live.textContent = t('model_selected').replace('{name}', item.name).replace('{price}', formatPrice(item.price));
     $('#reservation').scrollIntoView({ block: 'start' });
   });
 
@@ -1108,13 +1224,13 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     }).format(new Date(y, m - 1, d));
 
     const rows = [
-      ['Service', CATALOG[service].label],
-      ['Modèle', item.name],
-      ['Prix', formatPrice(item.price)],
-      ['Date', dateLabel],
-      ['Heure', els.time.value],
-      ['Nom', els.name.value.trim()],
-      ['Téléphone', els.phone.value.trim()]
+      [t('s_service'), CATALOG[service].label],
+      [t('s_model'), item.name],
+      [t('s_price'), formatPrice(item.price)],
+      [t('s_date'), dateLabel],
+      [t('s_time'), els.time.value],
+      [t('s_name'), els.name.value.trim()],
+      [t('s_phone'), els.phone.value.trim()]
     ];
 
     $('#summary').innerHTML = '';
@@ -1127,25 +1243,25 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     });
 
     const firstName = els.name.value.trim().split(/\s+/)[0];
-    $('#confirm-title').textContent = `Merci, ${firstName} !`;
+    $('#confirm-title').textContent = t('thanks').replace('{name}', firstName);
 
     const whatsappBtn = $('#whatsapp-send');
     if (CONFIG.whatsappNumber) {
       const text = [
-        'Bonjour Dalina Hair & Nails, je souhaite réserver :',
-        `- Service : ${CATALOG[service].label}`,
-        `- Modèle : ${item.name} (${formatPrice(item.price)})`,
-        `- Date : ${dateLabel}`,
-        `- Heure : ${els.time.value}`,
-        `- Nom : ${els.name.value.trim()}`,
-        `- Téléphone : ${els.phone.value.trim()}`
+        t('wa_intro'),
+        `- ${t('s_service')} : ${CATALOG[service].label}`,
+        `- ${t('s_model')} : ${item.name} (${formatPrice(item.price)})`,
+        `- ${t('s_date')} : ${dateLabel}`,
+        `- ${t('s_time')} : ${els.time.value}`,
+        `- ${t('s_name')} : ${els.name.value.trim()}`,
+        `- ${t('s_phone')} : ${els.phone.value.trim()}`
       ].join('\n');
       whatsappBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
       whatsappBtn.hidden = false;
-      $('#confirm-lead').textContent = 'Voici le récapitulatif. Envoie-le au salon par WhatsApp pour valider ta réservation.';
+      $('#confirm-lead').textContent = t('c_lead_wa');
     } else {
       whatsappBtn.hidden = true;
-      $('#confirm-lead').textContent = 'Voici le récapitulatif de ta réservation.';
+      $('#confirm-lead').textContent = t('c_lead');
     }
 
     form.hidden = true;
@@ -1163,10 +1279,13 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     $('#reservation').scrollIntoView({ block: 'start' });
   });
 
+  // Langue sauvegardée (français par défaut)
+  try { const saved = localStorage.getItem('dalina-lang'); if (saved && I18N[saved]) currentLang = saved; } catch (e) {}
   // Initialisation du formulaire
   els.date.min = toISODate(new Date());
   populateModels(currentService());
   buildTimeSlots();
+  applyLang(currentLang);
 })();
 </script>
 </body>

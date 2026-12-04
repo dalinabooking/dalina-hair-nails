@@ -363,6 +363,21 @@ img { max-width: 100%; }
   cursor: pointer;
 }
 .more:hover { color: var(--magenta-dark); }
+.voir-plus-wrap { display: flex; justify-content: center; padding: 18px 0 28px; }
+.voir-plus {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 2px;
+  background: none;
+  border: 0;
+  color: var(--magenta);
+  font: 600 .95rem/1 var(--font-body);
+  cursor: pointer;
+}
+.voir-plus:hover { color: var(--magenta-dark); }
+.voir-plus[aria-expanded="true"] .icon { transform: rotate(-90deg); }
 .more[aria-expanded="true"] .icon { transform: rotate(-90deg); }
 
 .grid {
@@ -769,9 +784,23 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
   <!-- ========== TRESSES ========== -->
   <section class="section" id="braids" aria-label="Tresses">
     <div class="container">
+      <div class="section__head">
+        <button type="button" class="more" aria-expanded="false" aria-controls="grid-braids">
+          <span class="more__label" data-i18n="see_more">Voir plus</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+      </div>
       <div class="grid grid--braids" id="grid-braids"><!-- cartes générées depuis CATALOG --></div>
     </div>
   </section>
+
+  <!-- ========== VOIR PLUS (bas de page, centré, une seule fois) ========== -->
+  <div class="voir-plus-wrap">
+    <button type="button" class="voir-plus" id="voir-plus-bas" aria-expanded="false">
+      <span class="voir-plus__label" data-i18n="see_more">Voir plus</span>
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </button>
+  </div>
 
 </main>
 
@@ -1004,13 +1033,24 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
   // « Voir plus » / « Voir moins »
   $$('.more').forEach(btn => {
     const grid = $('#' + btn.getAttribute('aria-controls'));
-    if (grid.children.length <= CONFIG.initialVisibleCards) { btn.hidden = true; return; }
+    // Ne pas cacher le bouton : il doit rester visible en haut de chaque galerie
     btn.addEventListener('click', () => {
       const expanded = grid.classList.toggle('is-expanded');
       btn.setAttribute('aria-expanded', String(expanded));
       $('.more__label', btn).textContent = expanded ? t('see_less') : t('see_more');
     });
   });
+
+  // « Voir plus » en bas de page : déplie la galerie visible
+  const voirPlusBas = document.getElementById('voir-plus-bas');
+  if (voirPlusBas) {
+    voirPlusBas.addEventListener('click', () => {
+      const visibleGrid = document.getElementById('nails').hidden ? document.getElementById('grid-braids') : document.getElementById('grid-nails');
+      const expanded = visibleGrid.classList.toggle('is-expanded');
+      voirPlusBas.setAttribute('aria-expanded', String(expanded));
+      $('.voir-plus__label', voirPlusBas).textContent = expanded ? t('see_less') : t('see_more');
+    });
+  }
 
   // Onglets Nails / Braids : n'afficher que la catégorie choisie (6 modèles)
   const tabs = $$('.seg__btn');

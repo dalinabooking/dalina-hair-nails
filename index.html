@@ -396,6 +396,7 @@ img { max-width: 100%; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  cursor: pointer;
 }
 .card .photo { aspect-ratio: var(--ratio); }
 .card__body {
@@ -577,6 +578,47 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
 .summary dt { color: var(--text-soft); font-size: .85rem; font-weight: 600; }
 .summary dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
 .confirm__actions { display: flex; flex-direction: column; gap: 10px; }
+
+
+/* ---------- MODALE MODÈLE : photo, titre, prix, formulaire de réservation ---------- */
+.modal[hidden] { display: none; }
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 70px 16px 24px;
+  overflow-y: auto;
+}
+.modal__backdrop { position: fixed; inset: 0; background: rgba(23, 23, 23, .55); }
+.modal__panel {
+  position: relative;
+  width: min(100%, 520px);
+  background: var(--white);
+  border-radius: 20px;
+  padding: 20px 16px 24px;
+  box-shadow: 0 18px 48px rgba(23, 23, 23, .25);
+}
+.modal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+.modal__photo { aspect-ratio: 4 / 3; border-radius: var(--radius); }
+.modal__title { margin: 14px 0 2px; font-family: var(--font-title); font-size: 1.5rem; font-weight: 700; text-align: center; }
+.modal__price { margin: 0 0 16px; color: var(--magenta); font-size: 1.45rem; font-weight: 700; text-align: center; }
 
 /* ---------- 9. FOOTER ---------- */
 .footer { padding: 28px 0 36px; text-align: center; }
@@ -809,6 +851,53 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
     </button>
   </div>
 
+  <!-- ========== MODALE MODÈLE ========== -->
+  <div class="modal" id="model-modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal__close" data-close aria-label="Fermer">×</button>
+      <div class="photo modal__photo" id="modal-photo" aria-hidden="true"></div>
+      <h2 class="modal__title" id="modal-title"></h2>
+      <p class="modal__price" id="modal-price"></p>
+      <form class="form" id="modal-booking" novalidate>
+        <div class="field">
+          <label class="label" for="modal-name" data-i18n="f_name">Nom complet</label>
+          <input class="control" type="text" id="modal-name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label class="label" for="modal-phone" data-i18n="f_phone">Téléphone</label>
+          <input class="control" type="tel" id="modal-phone" autocomplete="tel" required>
+        </div>
+        <div class="field">
+          <label class="label" for="modal-service" data-i18n="f_service">Service</label>
+          <input class="control" type="text" id="modal-service" readonly>
+        </div>
+        <div class="field">
+          <label class="label" for="modal-model" data-i18n="f_model">Modèle choisi</label>
+          <input class="control" type="text" id="modal-model" readonly>
+        </div>
+        <div class="field">
+          <label class="label" for="modal-date" data-i18n="f_date">Date</label>
+          <input class="control" type="date" id="modal-date" required>
+        </div>
+        <div class="field">
+          <label class="label" for="modal-time" data-i18n="f_time">Heure</label>
+          <select class="control" id="modal-time" required></select>
+        </div>
+        <p class="error" id="modal-error"></p>
+        <button type="submit" class="btn btn--solid form__submit"><span data-i18n="f_submit">Confirmer ma réservation</span></button>
+      </form>
+      <div class="confirm" id="modal-confirm" hidden tabindex="-1">
+        <h3 class="confirm__title" data-i18n="c_title">Réservation confirmée</h3>
+        <p class="confirm__lead" data-i18n="c_lead">Merci ! Voici le récapitulatif de ta réservation.</p>
+        <dl class="summary" id="modal-summary"></dl>
+        <div class="confirm__actions">
+          <button type="button" class="btn btn--outline" id="modal-new"><span data-i18n="c_new">Nouvelle réservation</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </main>
 
 <!-- ========== FOOTER ========== -->
@@ -841,7 +930,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
       sec_nails_a: 'Nos', sec_braids_a: 'Nos', sec_braids_b: 'Tresses', see_more: 'Voir plus', see_less: 'Voir moins',
       book_title: 'Réserve ton rendez-vous', book_lead: 'Choisis ton service, ton modèle et ta date.',
       f_name: 'Nom complet', f_phone: 'Téléphone', f_service: 'Service', f_model: 'Modèle choisi', f_price: 'Prix', f_date: 'Date', f_time: 'Heure', f_submit: 'Confirmer ma réservation',
-      c_lead: 'Voici le récapitulatif de ta réservation.', c_lead_wa: 'Voici le récapitulatif. Envoie-le au salon par WhatsApp pour valider ta réservation.',
+      c_title: 'Réservation confirmée', c_lead: 'Voici le récapitulatif de ta réservation.', c_lead_wa: 'Voici le récapitulatif. Envoie-le au salon par WhatsApp pour valider ta réservation.',
       c_whatsapp: 'Envoyer par WhatsApp', c_new: 'Nouvelle réservation', footer_rights: 'Tous droits réservés.',
       reserve: 'Réserver', price_to_add: 'Prix à ajouter', choose_model: 'Choisir un modèle', choose_time: 'Choisir une heure',
       err_name: 'Entre ton nom complet.', err_phone: 'Entre un numéro de téléphone valide.', err_model: 'Choisis un modèle.',
@@ -856,7 +945,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
       sec_nails_a: 'Nuestras', sec_braids_a: 'Nuestras', sec_braids_b: 'Trenzas', see_more: 'Ver más', see_less: 'Ver menos',
       book_title: 'Reserva tu cita', book_lead: 'Elige tu servicio, tu modelo y tu fecha.',
       f_name: 'Nombre completo', f_phone: 'Teléfono', f_service: 'Servicio', f_model: 'Modelo elegido', f_price: 'Precio', f_date: 'Fecha', f_time: 'Hora', f_submit: 'Confirmar mi reserva',
-      c_lead: 'Aquí tienes el resumen de tu reserva.', c_lead_wa: 'Aquí tienes el resumen. Envíalo al salón por WhatsApp para confirmar tu reserva.',
+      c_title: 'Reserva confirmada', c_lead: 'Aquí tienes el resumen de tu reserva.', c_lead_wa: 'Aquí tienes el resumen. Envíalo al salón por WhatsApp para confirmar tu reserva.',
       c_whatsapp: 'Enviar por WhatsApp', c_new: 'Nueva reserva', footer_rights: 'Todos los derechos reservados.',
       reserve: 'Reservar', price_to_add: 'Precio por añadir', choose_model: 'Elegir un modelo', choose_time: 'Elegir una hora',
       err_name: 'Escribe tu nombre completo.', err_phone: 'Escribe un número de teléfono válido.', err_model: 'Elige un modelo.',
@@ -871,7 +960,7 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
       sec_nails_a: 'Zong', sec_braids_a: 'Trese', sec_braids_b: 'nou yo', see_more: 'Wè plis', see_less: 'Wè mwens',
       book_title: 'Rezève randevou ou', book_lead: 'Chwazi sèvis ou, modèl ou ak dat ou.',
       f_name: 'Non konplè', f_phone: 'Telefòn', f_service: 'Sèvis', f_model: 'Modèl chwazi', f_price: 'Pri', f_date: 'Dat', f_time: 'Lè', f_submit: 'Konfime rezervasyon mwen',
-      c_lead: 'Men rezime rezervasyon ou.', c_lead_wa: 'Men rezime a. Voye li bay salon an sou WhatsApp pou konfime rezervasyon ou.',
+      c_title: 'Rezèvasyon konfime', c_lead: 'Men rezime rezervasyon ou.', c_lead_wa: 'Men rezime a. Voye li bay salon an sou WhatsApp pou konfime rezervasyon ou.',
       c_whatsapp: 'Voye sou WhatsApp', c_new: 'Nouvo rezervasyon', footer_rights: 'Tout dwa rezève.',
       reserve: 'Rezève', price_to_add: 'Pri pou ajoute', choose_model: 'Chwazi yon modèl', choose_time: 'Chwazi yon lè',
       err_name: 'Antre non konplè ou.', err_phone: 'Antre yon nimewo telefòn ki valab.', err_model: 'Chwazi yon modèl.',
@@ -1065,11 +1154,10 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
         ? `<div class="photo"><img src="${it.photo}" alt="${it.name}" loading="lazy"></div>`
         : '<div class="photo" aria-hidden="true"></div>';
       return `
-        <article class="card${extra}" style="transition-delay:${(i % 4) * 60}ms">
+        <article class="card${extra}" style="transition-delay:${(i % 4) * 60}ms" data-service="${service}" data-id="${it.id}" tabindex="0" role="button" aria-label="${it.name}">
           ${photo}
           <div class="card__body">
             <h3 class="card__name">${it.name}</h3>
-            <p class="card__price">${formatPrice(it.price)}</p>
           </div>
         </article>`;
     }).join('');
@@ -1117,6 +1205,94 @@ input[type="date"].control::-webkit-date-and-time-value { text-align: left; }
   showCategory('nails');
   // Les liens Nails / Tresses du menu affichent aussi la bonne catégorie
   $$('.nav__link[href="#nails"], .nav__link[href="#braids"]').forEach(a => a.addEventListener('click', () => showCategory(a.getAttribute('href').slice(1))));
+
+
+  // Modale modèle : photo, titre, prix et formulaire de réservation (prix cachés sur les cartes)
+  const modal = document.getElementById('model-modal');
+  const modalPhoto = document.getElementById('modal-photo');
+  const modalTitle = document.getElementById('modal-title');
+  const modalPrice = document.getElementById('modal-price');
+  const modalForm = document.getElementById('modal-booking');
+  const modalConfirm = document.getElementById('modal-confirm');
+  const modalSummary = document.getElementById('modal-summary');
+  const modalError = document.getElementById('modal-error');
+  const modalTime = document.getElementById('modal-time');
+  const modalDate = document.getElementById('modal-date');
+  let currentModel = null;
+  // Créneaux d'heure depuis CONFIG.hours
+  (function buildTimeSlots() {
+    const opts = [`<option value="" disabled selected>${t('choose_time')}</option>`];
+    for (let m = CONFIG.hours.open * 60; m < CONFIG.hours.close * 60; m += CONFIG.hours.stepMinutes) {
+      const hh = String(Math.floor(m / 60)).padStart(2, '0'), mm = String(m % 60).padStart(2, '0');
+      opts.push(`<option value="${hh}:${mm}">${hh}:${mm}</option>`);
+    }
+    modalTime.innerHTML = opts.join('');
+  })();
+  function openModal(service, id) {
+    const item = CATALOG[service].items.find(x => x.id === id);
+    if (!item) return;
+    currentModel = { service, item };
+    modalPhoto.innerHTML = item.photo ? `<img src="${item.photo}" alt="${item.name}">` : '';
+    modalTitle.textContent = item.name;
+    modalPrice.textContent = formatPrice(item.price);
+    document.getElementById('modal-service').value = CATALOG[service].label;
+    document.getElementById('modal-model').value = item.name;
+    modalForm.hidden = false;
+    modalConfirm.hidden = true;
+    modalError.textContent = '';
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    currentModel = null;
+  }
+  document.querySelectorAll('.grid').forEach(grid => {
+    grid.addEventListener('click', e => {
+      const card = e.target.closest('.card');
+      if (card) openModal(card.dataset.service, card.dataset.id);
+    });
+    grid.addEventListener('keydown', e => {
+      const card = e.target.closest('.card');
+      if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openModal(card.dataset.service, card.dataset.id); }
+    });
+  });
+  modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeModal));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+  modalForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('modal-name').value.trim();
+    const phone = document.getElementById('modal-phone').value.trim();
+    const date = modalDate.value, time = modalTime.value;
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    let err = '';
+    if (!name) err = t('err_name');
+    else if (phone.replace(/\D/g, '').length < 8) err = t('err_phone');
+    else if (!date) err = t('err_date');
+    else if (new Date(date + 'T00:00:00') < today) err = t('err_date_past');
+    else if (!time) err = t('err_time');
+    if (err) { modalError.textContent = err; return; }
+    modalError.textContent = '';
+    const rows = [
+      [t('s_service'), CATALOG[currentModel.service].label],
+      [t('s_model'), currentModel.item.name],
+      [t('s_price'), formatPrice(currentModel.item.price)],
+      [t('s_date'), date],
+      [t('s_time'), time],
+      [t('s_name'), name],
+      [t('s_phone'), phone]
+    ];
+    modalSummary.innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    modalForm.hidden = true;
+    modalConfirm.hidden = false;
+    modalConfirm.focus();
+  });
+  document.getElementById('modal-new').addEventListener('click', () => {
+    modalForm.reset();
+    modalConfirm.hidden = true;
+    modalForm.hidden = false;
+  });
 
   // Langue sauvegardée (français par défaut)
   try { const saved = localStorage.getItem('dalina-lang'); if (saved && I18N[saved]) currentLang = saved; } catch (e) {}

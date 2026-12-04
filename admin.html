@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Dalina Hair &amp; Nails</title>
+<style>
+:root{--mag:#A407A7;--ink:#171717;--mut:#666;--line:#e8e8e8;--bg:#fff;--soft:#faf5fa}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
+.head{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.logo{font-weight:800;font-size:1.15rem}.logo span{color:var(--mag)}
+.head .who{margin-left:auto;font-size:.85rem;color:var(--mut);text-align:right}
+.head .who b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--mag);background:var(--mag);color:#fff;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none}
+.btn--ghost{background:#fff;color:var(--mag)}
+.btn--small{min-height:38px;padding:7px 14px;font-size:.88rem}
+.btn--danger{background:#fff;color:#b00020;border-color:#e0b4b4}
+main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.5rem;margin:6px 0 4px}h2{font-size:1.15rem;margin:26px 0 10px}
+p.lead{color:var(--mut);margin:0 0 14px}
+[hidden]{display:none!important}
+.login{max-width:480px;margin:40px auto;text-align:center}
+.login .card{border:1px solid var(--line);border-radius:16px;padding:22px;text-align:left}
+.role{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:#fff;cursor:pointer}
+.role b{display:block;font-size:1rem}.role span{color:var(--mut);font-size:.88rem}
+.role:hover{border-color:var(--mag)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--soft)}
+.stat b{font-size:1.5rem;display:block}.stat span{color:var(--mut);font-size:.85rem}
+.seg{display:inline-flex;border:1px solid var(--mag);border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.seg button{border:0;background:#fff;color:var(--mag);padding:10px 22px;font-weight:600;cursor:pointer;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--mag);color:#fff}
+.note{border:1px solid #f0d3f0;background:var(--soft);border-radius:12px;padding:12px 14px;color:#5b2a5b;font-size:.9rem;margin:14px 0}
+.model{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;margin:10px 0}
+.thumb{width:72px;height:72px;flex:0 0 72px;border-radius:10px;background:#eee;display:flex;align-items:center;justify-content:center;color:#999;font-size:.75rem;text-align:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.minfo{flex:1;min-width:0}.minfo b{display:block}.minfo small{color:var(--mut)}
+.mrow{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.mrow input[type=number]{width:110px;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:1rem}
+.mrow input[type=text]{flex:1;min-width:140px;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:1rem}
+input[type=file]{font-size:.85rem}
+.empty{color:var(--mut);border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
+.adminrow{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;display:flex;gap:10px;align-items:center}
+.adminrow b{flex:1}.tag{background:var(--soft);border:1px solid #f0d3f0;color:#7a2a7a;border-radius:999px;padding:4px 10px;font-size:.8rem}
+footer{max-width:960px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-size:.85rem}
+@media(max-width:560px){.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:1.2rem}.model{flex-direction:column;align-items:stretch}.thumb{width:100%;height:120px;flex:none}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="logo">Dalina <span>Hair &amp; Nails</span> — Admin</div><div class="who" id="who"></div></div></header>
+<main>
+<!-- LOGIN -->
+<section id="login" class="login">
+  <h1>Tableau de bord admin</h1>
+  <p class="lead">Choisis ton compte pour te connecter.</p>
+  <div class="card">
+    <button class="role" data-role="emmanuel"><b>Emmanuel</b><span>Super admin — contrôle tout, tresses et nails</span></button>
+    <button class="role" data-role="daniela"><b>Daniela</b><span>Admin tresses uniquement</span></button>
+    <button class="role" data-role="kerbilina"><b>Kerbilina</b><span>Admin nails uniquement</span></button>
+  </div>
+  <p class="lead" style="margin-top:14px">Le mot de passe et la connexion sécurisée arriveront avec Supabase. Pour cet aperçu, le choix du compte suffit.</p>
+  <p><a href="index.html">← Retour à la vitrine</a></p>
+</section>
+<!-- DASHBOARD -->
+<section id="dash" hidden>
+  <h1 id="dash-title">Tableau de bord</h1>
+  <p class="lead" id="dash-sub"></p>
+  <div class="stats">
+    <div class="stat"><b id="st-models">0</b><span>Modèles</span></div>
+    <div class="stat"><b id="st-visible">20</b><span>Visibles par section</span></div>
+    <div class="stat"><b id="st-book">0</b><span>Réservations</span></div>
+  </div>
+  <div class="note" id="scope-note"></div>
+  <div class="seg" id="tabs" role="tablist">
+    <button type="button" id="tab-nails" aria-pressed="true">Nails</button>
+    <button type="button" id="tab-braids" aria-pressed="false">Tresses</button>
+  </div>
+  <div id="models"></div>
+  <button class="btn" id="add-model" type="button">+ Ajouter un modèle</button>
+  <h2>Réservations</h2>
+  <div class="empty" id="bookings">Aucune réservation pour l'instant.</div>
+  <section id="admins-section" hidden>
+    <h2>Administrateurs</h2>
+    <div class="adminrow"><b>Emmanuel</b><span class="tag">Super admin — tout</span></div>
+    <div class="adminrow"><b>Daniela</b><span class="tag">Tresses uniquement</span></div>
+    <div class="adminrow"><b>Kerbilina</b><span class="tag">Nails uniquement</span></div>
+    <p class="lead">Seul le super admin peut voir et modifier cette liste.</p>
+  </section>
+  <p style="margin-top:24px"><button class="btn btn--ghost" id="logout" type="button">Se déconnecter</button> &nbsp; <a href="index.html">Voir la vitrine</a></p>
+  <p class="lead">Les changements sont enregistrés dans ce navigateur pour l'instant. Avec Supabase, ils seront enregistrés en ligne et apparaîtront directement sur la vitrine pour tout le monde.</p>
+</section>
+</main>
+<footer>Dalina Hair &amp; Nails — Admin</footer>
+<script>
+const DEFAULT_MODELS = [{"service": "nails", "id": "french-nails", "name": "French Nails", "price": 35, "photo": ""}, {"service": "nails", "id": "chrome-nails", "name": "Chrome Nails", "price": 45, "photo": ""}, {"service": "nails", "id": "nail-art", "name": "Nail Art", "price": 50, "photo": ""}, {"service": "nails", "id": "gel-nails", "name": "Gel Nails", "price": 30, "photo": ""}, {"service": "nails", "id": "nude-glossy", "name": "Nude Glossy", "price": null, "photo": ""}, {"service": "nails", "id": "amande-longue", "name": "Amande Longue", "price": null, "photo": ""}, {"service": "nails", "id": "chrome-miroir", "name": "Chrome Miroir", "price": null, "photo": ""}, {"service": "nails", "id": "french-revisitee", "name": "French Revisitée", "price": null, "photo": ""}, {"service": "nails", "id": "nail-art-signature", "name": "Nail Art Signature", "price": null, "photo": ""}, {"service": "nails", "id": "cat-eye", "name": "Cat Eye Magnétique", "price": null, "photo": ""}, {"service": "nails", "id": "baby-boomer", "name": "Baby Boomer", "price": null, "photo": ""}, {"service": "nails", "id": "ombre-nails", "name": "Ombre Nails", "price": null, "photo": ""}, {"service": "nails", "id": "marble-nails", "name": "Marble Nails", "price": null, "photo": ""}, {"service": "nails", "id": "glitter-nails", "name": "Glitter Nails", "price": null, "photo": ""}, {"service": "nails", "id": "matte-nails", "name": "Matte Nails", "price": null, "photo": ""}, {"service": "nails", "id": "stiletto-nails", "name": "Stiletto Nails", "price": null, "photo": ""}, {"service": "nails", "id": "coffin-nails", "name": "Coffin Nails", "price": null, "photo": ""}, {"service": "nails", "id": "acrylic-nails", "name": "Acrylic Nails", "price": null, "photo": ""}, {"service": "nails", "id": "3d-nails", "name": "3D Nails", "price": null, "photo": ""}, {"service": "nails", "id": "jelly-nails", "name": "Jelly Nails", "price": null, "photo": ""}, {"service": "braids", "id": "cornrows", "name": "Cornrows", "price": 60, "photo": ""}, {"service": "braids", "id": "boho-braids", "name": "Boho Braids", "price": 130, "photo": ""}, {"service": "braids", "id": "knotless-braids", "name": "Knotless Braids", "price": 100, "photo": ""}, {"service": "braids", "id": "jumbo-braids", "name": "Jumbo Braids", "price": 80, "photo": ""}, {"service": "braids", "id": "box-braids", "name": "Box Braids", "price": null, "photo": ""}, {"service": "braids", "id": "fulani-braids", "name": "Fulani Braids", "price": null, "photo": ""}, {"service": "braids", "id": "cornrows-sculptees", "name": "Cornrows Sculptées", "price": null, "photo": ""}, {"service": "braids", "id": "twists-senegalaises", "name": "Twists Sénégalaises", "price": null, "photo": ""}, {"service": "braids", "id": "tresses-collees", "name": "Tresses Collées", "price": null, "photo": ""}, {"service": "braids", "id": "goddess-braids", "name": "Goddess Braids", "price": null, "photo": ""}, {"service": "braids", "id": "passion-twists", "name": "Passion Twists", "price": null, "photo": ""}, {"service": "braids", "id": "butterfly-locs", "name": "Butterfly Locs", "price": null, "photo": ""}, {"service": "braids", "id": "faux-locs", "name": "Faux Locs", "price": null, "photo": ""}, {"service": "braids", "id": "lemonade-braids", "name": "Lemonade Braids", "price": null, "photo": ""}, {"service": "braids", "id": "stitch-braids", "name": "Stitch Braids", "price": null, "photo": ""}, {"service": "braids", "id": "tribal-braids", "name": "Tribal Braids", "price": null, "photo": ""}, {"service": "braids", "id": "feed-in-braids", "name": "Feed-in Braids", "price": null, "photo": ""}, {"service": "braids", "id": "crochet-braids", "name": "Crochet Braids", "price": null, "photo": ""}, {"service": "braids", "id": "bantu-knots", "name": "Bantu Knots", "price": null, "photo": ""}, {"service": "braids", "id": "senegalese-twists", "name": "Senegalese Twists", "price": null, "photo": ""}];
+const ROLES = {
+  emmanuel: {name:'Emmanuel', scope:'all', label:'Super admin — tout contrôler et modifier', sub:'Tu contrôles tout : tresses, nails, réservations et les 2 autres tableaux de bord.'},
+  daniela: {name:'Daniela', scope:'braids', label:'Admin tresses', sub:'Ton tableau de bord : seulement les tresses. Tu ne peux pas voir ni modifier les nails.'},
+  kerbilina: {name:'Kerbilina', scope:'nails', label:'Admin nails', sub:'Ton tableau de bord : seulement les nails. Tu ne peux pas voir ni modifier les tresses.'}
+};
+let role = null, current = 'nails', models = load();
+function load(){ try{ const s = localStorage.getItem('dalina-admin-models'); if(s) return JSON.parse(s); }catch(e){} return JSON.parse(JSON.stringify(DEFAULT_MODELS)); }
+function save(){ try{ localStorage.setItem('dalina-admin-models', JSON.stringify(models)); }catch(e){} }
+function visibleServices(){ return role.scope==='all' ? ['nails','braids'] : [role.scope]; }
+function login(r){
+  role = ROLES[r];
+  document.getElementById('login').hidden = true;
+  document.getElementById('dash').hidden = false;
+  document.getElementById('who').innerHTML = '<b>'+role.name+'</b><br>'+role.label;
+  document.getElementById('dash-title').textContent = 'Bonjour, '+role.name;
+  document.getElementById('dash-sub').textContent = role.sub;
+  document.getElementById('scope-note').textContent = role.scope==='all' ? 'Super admin : tu vois les 2 sections et la liste des administrateurs.' : 'Accès strict : seulement ta section est visible. L’autre section est cachée.';
+  document.getElementById('admins-section').hidden = role.scope!=='all';
+  document.getElementById('tabs').style.display = role.scope==='all' ? '' : 'none';
+  current = visibleServices()[0];
+  render();
+}
+function render(){
+  const list = models.filter(m=>m.service===current);
+  document.getElementById('st-models').textContent = role.scope==='all' ? models.length : list.length;
+  document.getElementById('tab-nails').setAttribute('aria-pressed', current==='nails');
+  document.getElementById('tab-braids').setAttribute('aria-pressed', current==='braids');
+  const box = document.getElementById('models');
+  box.innerHTML = list.map((m,i)=>{
+    const idx = models.indexOf(m);
+    return '<div class="model"><div class="thumb" id="thumb-'+idx+'">'+(m.photo?'<img src="'+m.photo+'" alt="">':'Photo')+'</div>'
+    +'<div class="minfo"><b>'+esc(m.name)+'</b><small>'+(current==='nails'?'Nails':'Tresses')+' · '+(m.price==null?'Prix à ajouter':'$'+m.price)+'</small>'
+    +'<div class="mrow"><label>Prix $ <input type="number" min="0" step="1" value="'+(m.price==null?'':m.price)+'" data-price="'+idx+'" placeholder="Prix"></label>'
+    +'<label>Photo <input type="file" accept="image/*" data-photo="'+idx+'"></label>'
+    +'<button class="btn btn--small" type="button" data-save="'+idx+'">Enregistrer</button>'
+    +'<button class="btn btn--small btn--danger" type="button" data-del="'+idx+'">Supprimer</button></div></div></div>';
+  }).join('') || '<div class="empty">Aucun modèle dans cette section.</div>';
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+document.querySelectorAll('.role').forEach(b=>b.addEventListener('click',()=>login(b.dataset.role)));
+document.getElementById('tab-nails').addEventListener('click',()=>{ if(visibleServices().includes('nails')){current='nails';render();} });
+document.getElementById('tab-braids').addEventListener('click',()=>{ if(visibleServices().includes('braids')){current='braids';render();} });
+document.getElementById('add-model').addEventListener('click',()=>{
+  const name = prompt('Nom du nouveau modèle ?'); if(!name) return;
+  models.push({service:current, id:'model-'+Date.now(), name:name.trim(), price:null, photo:''});
+  save(); render();
+});
+document.getElementById('models').addEventListener('click',e=>{
+  const s = e.target.closest('[data-save]'), d = e.target.closest('[data-del]');
+  if(s){ const i=+s.dataset.save; const inp=document.querySelector('[data-price="'+i+'"]'); models[i].price = inp.value==='' ? null : Number(inp.value); save(); render(); alert('Modèle enregistré (dans ce navigateur).'); }
+  if(d){ const i=+d.dataset.del; if(confirm('Supprimer '+models[i].name+' ?')){ models.splice(i,1); save(); render(); } }
+});
+document.getElementById('models').addEventListener('change',e=>{
+  const f = e.target.closest('[data-photo]'); if(!f||!f.files[0]) return;
+  const i=+f.dataset.photo; const r=new FileReader();
+  r.onload=()=>{ models[i].photo=r.result; save(); const t=document.getElementById('thumb-'+i); if(t) t.innerHTML='<img src="'+r.result+'" alt="">'; };
+  r.readAsDataURL(f.files[0]);
+});
+document.getElementById('logout').addEventListener('click',()=>{ role=null; document.getElementById('dash').hidden=true; document.getElementById('login').hidden=false; document.getElementById('who').innerHTML=''; });
+</script>
+</body>
+</html>
